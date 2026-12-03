@@ -1,271 +1,1202 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#060913" />
-  <title>CRM Clientes Sin Web (206) • Samuel (braruu)</title>
+  <title>Samuel (braruu) • Diseño Web Moderno, Bots 3D & WhatsApp</title>
+  <!-- Favicon personalizado BRARUU -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913' stroke='%2338BDF8' stroke-width='4'/%3E%3Cpath d='M22 18h13c5.5 0 9 2.8 9 7.2 0 3.2-2 5.4-5 6.2 3.8.8 6.2 3.3 6.2 7 0 4.8-3.8 7.6-9.8 7.6H22V18zm12.2 11.4c2.6 0 4.2-1.2 4.2-3.2 0-2-1.6-3.1-4.2-3.1h-6.4v6.3h6.4zm.8 11.5c2.9 0 4.6-1.3 4.6-3.5 0-2.2-1.7-3.4-4.6-3.4h-7.2v6.9h7.2z' fill='%2338BDF8'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-[#060913] text-slate-100 min-h-screen font-sans antialiased pb-16 selection:bg-emerald-400 selection:text-slate-950">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-color: #060913;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
 
-  <!-- Header Sticky -->
-  <header class="sticky top-0 z-40 bg-[#060913]/92 backdrop-blur-xl border-b border-slate-800 px-4 sm:px-6 py-3.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">CRM Prospección Local • 206 Negocios Listos</span>
-        <h1 class="text-lg sm:text-2xl font-extrabold text-white leading-tight">Samuel (braruu) • Panel WhatsApp & Correo</h1>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="./index.html" target="_blank" class="bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-          🌐 Ver Mi Portafolio
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .bg-grid-studio {
+      background-color: #060913;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .wa-bg {
+      background-color: #0B141A;
+      background-image: radial-gradient(rgba(37, 211, 102, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    @keyframes shimmerBtn {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .btn-cyber {
+      background: linear-gradient(110deg, #0284C7 35%, #38BDF8 50%, #0284C7 65%);
+      background-size: 200% 100%;
+      animation: shimmerBtn 4s infinite linear;
+    }
+    .animate-hub-open { animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-drawer { animation: slideDown 0.2s ease-out; }
+    .term-cursor { animation: cursorBlink 1s infinite; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#060913] text-slate-100 antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- Barra de progreso superior -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 z-[70] w-0 transition-all duration-150"></div>
+
+  <!-- Banner Superior -->
+  <div class="bg-gradient-to-r from-sky-950 via-[#0B132B] to-emerald-950 border-b border-white/10 text-[11px] sm:text-xs py-2 px-3 text-center text-slate-300">
+    <span class="text-emerald-400 font-bold">● DISPONIBLE AHORA:</span> Webs Modernas desde <strong>30 €</strong> • WhatsApp: <strong class="text-white">+34 640 581 290</strong> • <strong class="text-sky-400">Samuel (braruu)</strong>
+  </div>
+
+  <!-- NAVBAR RESPONSIVE -->
+  <header class="sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Logo Samuel / braruu -->
+      <a href="#" onclick="cambiarVista('portfolio')" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-slate-950 font-display font-extrabold text-lg shadow-lg shadow-sky-500/25 group-hover:rotate-6 transition">
+          B
+        </div>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold text-white block leading-none">Samuel <span class="text-sky-400">(braruu)</span></span>
+          <span class="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400">Web Studio • EN / ES</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav id="desktopNavLinks" class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-300">
+        <a href="#demos" class="hover:text-sky-400 transition">Webs Reales</a>
+        <a href="#cotizador" class="hover:text-sky-400 transition">Precios (30 € - 75 €)</a>
+        <a href="#whatsapp-zone" class="text-[#25D366] hover:text-emerald-300 transition flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> +34 640 581 290
         </a>
-        <button onclick="exportarProgresoCSV()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-          ⬇️ Exportar Progreso
+        <a href="#contacto" class="hover:text-sky-400 transition">Contacto</a>
+      </nav>
+
+      <!-- Botones de Cambio de Vista (Portafolio Público vs Panel Bot Privado) -->
+      <div class="flex items-center gap-2">
+        <button onclick="cambiarVista('portfolio')" id="tabPortfolio" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 transition shadow">
+          🌐 <span class="hidden sm:inline">Portafolio</span><span class="sm:hidden">Webs</span>
+        </button>
+        <button onclick="abrirPanelBot()" id="tabBot" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i> <span>Panel Bot</span>
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Menú" class="lg:hidden p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
+          <i data-lucide="menu" id="mOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="mClose" class="w-5 h-5 hidden"></i>
         </button>
       </div>
     </div>
+
+    <!-- Drawer Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden animate-drawer bg-[#0B1120] border-b border-slate-800 px-4 py-4 space-y-1.5 shadow-2xl">
+      <a href="#demos" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-sm font-semibold text-white"><span>Ver 3 Webs de Muestra</span><i data-lucide="layout" class="w-4 h-4 text-sky-400"></i></a>
+      <a href="#cotizador" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-sm font-semibold text-white"><span>Precios (30 € / 50 € / 75 €)</span><i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i></a>
+      <a href="#whatsapp-zone" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 text-sm font-bold text-[#25D366]"><span>WhatsApp: +34 640 581 290</span><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i></a>
+      <a href="#contacto" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-sm font-semibold text-white"><span>Email Directo (bbraruu@gmail.com)</span><i data-lucide="mail" class="w-4 h-4 text-sky-400"></i></a>
+    </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
+  <!-- ===================================================================== -->
+  <!-- VISTA 1: PORTAFOLIO PÚBLICO                                           -->
+  <!-- ===================================================================== -->
+  <div id="vistaPortfolio">
 
-    <!-- Métricas en tiempo real -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-[11px] text-slate-400 font-semibold">Total Negocios</p>
-        <p id="cntTotal" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">206</p>
+    <!-- HERO SECTION -->
+    <section class="bg-grid-studio relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="absolute -top-24 left-1/4 w-80 sm:w-[32rem] h-80 sm:h-[32rem] bg-sky-500/12 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto text-center relative z-10 reveal active">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-900/90 border border-sky-500/30 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-300 mb-6 shadow-lg">
+          <span>★★★★★</span>
+          <span>Samuel (braruu) • Diseño Web Moderno en Español e Inglés</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.04] tracking-tight mb-6 max-w-4xl mx-auto">
+          Páginas web <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">de otro nivel</span> a precio accesible.
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+          Creo webs ultrarrápidas y 100 % adaptadas a móvil desde <strong>30 €</strong> con <strong>calculadoras de presupuesto, botones directos a WhatsApp y elementos 3D interactivos</strong> para que tu negocio destaque y consiga más clientes.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-12">
+          <a href="#demos" class="btn-cyber text-slate-950 font-extrabold text-xs uppercase tracking-widest px-8 py-4 rounded-2xl transition shadow-xl flex items-center justify-center gap-2 active:scale-95">
+            Ver las 3 Webs en Vivo <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/34640581290?text=Hola%20Samuel%20(braruu)%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web." target="_blank" class="bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs uppercase tracking-widest px-8 py-4 rounded-2xl transition shadow-xl flex items-center justify-center gap-2 active:scale-95">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp: +34 640 581 290
+          </a>
+          <a href="https://www.fiverr.com/braruu" target="_blank" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs uppercase tracking-widest px-7 py-4 rounded-2xl transition flex items-center justify-center gap-2">
+            Fiverr (@braruu)
+          </a>
+        </div>
+
+        <!-- Métricas de Impacto -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto pt-6 border-t border-slate-800/80">
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-4xl font-bold text-emerald-400">30 €</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Desde / Pago Único</p>
+          </div>
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-4xl font-bold text-sky-400">100%</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Optimizada Móvil</p>
+          </div>
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-4xl font-bold text-amber-400">&lt; 48h</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Entrega Rápida</p>
+          </div>
+        </div>
       </div>
-      <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4">
-        <p class="text-[11px] text-emerald-300 font-semibold">WhatsApp Directo</p>
-        <p id="cntWa" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-0.5">124</p>
+    </section>
+
+    <!-- LAS 3 WEBS DE MUESTRA CON FONDOS REALES DE ALTA RESOLUCIÓN -->
+    <section id="demos" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#090E1D] border-y border-slate-800/80">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-sky-400">// Portafolio Interactivo</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-3">Explora mis 3 proyectos estrella</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Cada web está construida desde cero con diseño a medida, mascota 3D interactiva, calculadoras en tiempo real y contacto directo.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-7">
+
+          <!-- WEB 1: CLÍNICA DENTAL (clinica.html) -->
+          <article class="reveal group bg-slate-900/90 border border-slate-800 hover:border-teal-400/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85" alt="Lumière Dental Studio Preview" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-[#0F4C5C]/55 to-black/25"></div>
+                <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#0F4C5C]/90 backdrop-blur-md text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full">Clínica Dental</span>
+                  <span class="text-[10px] font-mono-tech bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">EN / ES</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display text-2xl font-bold text-white">Lumière Dental Studio</h3>
+                  <p class="text-xs text-teal-200">Estética Dental de Lujo • Austin, TX</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Landing page médica de alto lujo con <strong>comparador Antes/Después deslizable</strong>, optimizador de financiación al 0% APR, test de sonrisa y <strong>Robot Clínico 3D</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span class="bg-teal-500/15 text-teal-300 border border-teal-500/30 px-2.5 py-1 rounded-lg">Bot 3D Clínico</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Slider Antes/Después</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Plan de Pagos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 space-y-2.5">
+              <a href="clinica.html" target="_blank" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                Abrir Web en Vivo <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <button onclick="pedirWebSimilar('Clínica Dental (estilo Lumière Dental)')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition">
+                💬 Quiero una web como esta
+              </button>
+            </div>
+          </article>
+
+          <!-- WEB 2: RESTAURANTE (restaurante.html) -->
+          <article class="reveal group bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Ember & Oak Steakhouse Preview" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-black/50 to-black/20"></div>
+                <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-black/80 backdrop-blur-md text-amber-400 border border-amber-500/40 px-3 py-1 rounded-full">Restaurante & Brasa</span>
+                  <span class="text-[10px] font-mono-tech bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">EN / ES</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display text-2xl font-bold text-white">Ember & Oak London</h3>
+                  <p class="text-xs text-amber-200">Steakhouse & Alta Cocina • Mayfair</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Estética oscura de lujo con <strong>carta filtrable por alérgenos</strong>, test interactivo de maridaje Sumiller, calculadora de cenas/eventos privados y <strong>Maître 3D</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg">Sumiller 3D</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Carta Interactiva</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Reservas Mesa</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 space-y-2.5">
+              <a href="restaurante.html" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                Abrir Web en Vivo <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <button onclick="pedirWebSimilar('Restaurante / Hostelería (estilo Ember & Oak)')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition">
+                💬 Quiero una web como esta
+              </button>
+            </div>
+          </article>
+
+          <!-- WEB 3: FONTANERO 24H (plumber-24h.html) -->
+          <article class="reveal group bg-slate-900/90 border border-slate-800 hover:border-orange-500/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=85" alt="ApexFlow Plumbing 24/7 Preview" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-sky-950/60 to-black/25"></div>
+                <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#FF5A1F] text-white px-3 py-1 rounded-full">Servicios Locales 24/7</span>
+                  <span class="text-[10px] font-mono-tech bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">EN / ES</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display text-2xl font-bold text-white">ApexFlow Plumbing</h3>
+                  <p class="text-xs text-sky-200">Urgencias 24h & Radar • Chicago</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Centro de mando táctico con <strong>radar de flota en vivo</strong>, recibo de presupuesto instantáneo, zona WhatsApp para mandar fotos de averías y <strong>Droide 3D APEX-9</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span class="bg-orange-500/15 text-orange-300 border border-orange-500/30 px-2.5 py-1 rounded-lg">Droide 3D APEX-9</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">WhatsApp Fotos</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Radar ZIP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 space-y-2.5">
+              <a href="plumber-24h.html" target="_blank" class="w-full bg-[#FF5A1F] hover:bg-orange-500 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                Abrir Web en Vivo <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <button onclick="pedirWebSimilar('Negocio Local / Urgencias (estilo ApexFlow 24/7)')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition">
+                💬 Quiero una web como esta
+              </button>
+            </div>
+          </article>
+
+        </div>
       </div>
-      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4">
-        <p class="text-[11px] text-amber-300 font-semibold">Pendientes</p>
-        <p id="cntPend" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-0.5">206</p>
+    </section>
+
+    <!-- CONFIGURADOR INTERACTIVO DE PRESUPUESTO WEB (30 €, 50 €, 75 €) -->
+    <section id="cotizador" class="py-16 sm:py-24 px-4 sm:px-6 bg-grid-studio">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-emerald-400">// Tarifas Económicas • Pago Único</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-3">Calcula el precio de tu nueva web</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Sin cuotas mensuales ni sorpresas. Elige tu pack (30 €, 50 € o 75 €) y mándamelo directo por WhatsApp.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 bg-slate-900/95 border border-slate-800 p-5 sm:p-9 rounded-3xl shadow-2xl">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">1. Elige tu Pack Web</label>
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                <button type="button" onclick="setWebTier('Starter Landing (1 Página)', 30, this)" class="tier-btn p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition">
+                  <p class="text-xs font-bold text-white">Starter Landing</p>
+                  <p class="font-mono-tech text-xl font-extrabold text-emerald-400 mt-1">30 €</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Ideal para empezar</p>
+                </button>
+                <button type="button" onclick="setWebTier('Business Pro + WhatsApp + Calculadoras', 50, this)" class="tier-btn p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-left transition">
+                  <p class="text-xs font-bold text-white">Business Pro ★</p>
+                  <p class="font-mono-tech text-xl font-extrabold text-sky-400 mt-1">50 €</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">El más elegido</p>
+                </button>
+                <button type="button" onclick="setWebTier('Pack VIP + Mascota 3D + Multi-Idioma', 75, this)" class="tier-btn p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-left transition">
+                  <p class="text-xs font-bold text-white">Pack VIP 3D</p>
+                  <p class="font-mono-tech text-xl font-extrabold text-amber-400 mt-1">75 €</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Máximo impacto</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Funciones Incluidas & Extras</label>
+              <label class="flex items-center justify-between bg-slate-950 border border-slate-800 p-3.5 rounded-xl cursor-pointer">
+                <span class="text-xs font-semibold text-slate-200">💬 Botón WhatsApp Directo + Formulario Correo (Incluido)</span>
+                <input type="checkbox" id="extWa" onchange="calcWebQuote()" checked class="w-4 h-4 accent-emerald-400" />
+              </label>
+              <label class="flex items-center justify-between bg-slate-950 border border-slate-800 p-3.5 rounded-xl cursor-pointer">
+                <span class="text-xs font-semibold text-slate-200">🧊 Mascota / Elemento 3D Interactivo (+10 €)</span>
+                <input type="checkbox" id="extBot3d" onchange="calcWebQuote()" class="w-4 h-4 accent-sky-400" />
+              </label>
+              <label class="flex items-center justify-between bg-slate-950 border border-slate-800 p-3.5 rounded-xl cursor-pointer">
+                <span class="text-xs font-semibold text-slate-200">⚡ Entrega Urgente en 48 Horas (+10 €)</span>
+                <input type="checkbox" id="extFast" onchange="calcWebQuote()" class="w-4 h-4 accent-amber-400" />
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-gradient-to-b from-slate-950 to-[#081022] border border-sky-500/30 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono-tech text-[10px] uppercase tracking-widest text-sky-400 font-bold">PRESUPUESTO CERRADO</span>
+              <h3 id="qTierName" class="font-display text-xl font-bold text-white mt-1">Starter Landing (1 Página)</h3>
+              <div class="my-5 pt-4 border-t border-slate-800">
+                <p class="text-xs text-slate-400">Pago Único (Sin mensualidades)</p>
+                <p id="qTotalPrice" class="font-display text-5xl font-bold text-emerald-400 mt-1">30 €</p>
+                <p class="text-[11px] text-slate-300 font-semibold mt-1.5">✓ Incluye versión móvil perfecta + publicación gratis</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <button onclick="enviarQuotePorWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
+              </button>
+              <a href="https://www.fiverr.com/braruu" target="_blank" class="block text-center w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider py-3 rounded-xl transition">
+                Contratar vía Fiverr (@braruu)
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-4">
-        <p class="text-[11px] text-sky-300 font-semibold">Ya Contactados ✓</p>
-        <p id="cntDone" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-0.5">0</p>
+    </section>
+
+    <!-- ZONA WHATSAPP DIRECTA (+34 640 581 290) + CONTACTO EMAIL (bbraruu@gmail.com) -->
+    <section id="whatsapp-zone" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#071112] border-t border-[#25D366]/25">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start reveal">
+
+        <!-- Columna Izquierda: WhatsApp Hub en Vivo -->
+        <div class="lg:col-span-6 bg-slate-900/95 border border-[#25D366]/35 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 bg-[#25D366]/15 border border-[#25D366]/40 px-3 py-1 rounded-full text-[11px] font-bold text-[#25D366]">
+              <span class="w-2 h-2 rounded-full bg-[#25D366] animate-ping"></span> WHATSAPP DIRECTO
+            </div>
+            <span class="font-mono-tech text-xs font-bold text-white">+34 640 581 290</span>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Escríbeme por WhatsApp en 1 toque
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Elige lo que necesitas, mira cómo queda tu mensaje y ábrelo directamente en WhatsApp al <strong>+34 640 581 290</strong>.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="setWaTopic('Quiero una página web moderna para mi negocio (desde 30 €)', this)" class="wa-topic-btn p-3 rounded-xl border border-[#25D366] bg-[#25D366]/15 text-white font-bold text-left">🌐 Nueva Web (30 €)</button>
+            <button type="button" onclick="setWaTopic('Quiero mejorar mi web actual y añadir WhatsApp / 3D', this)" class="wa-topic-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 font-bold text-left">🚀 Mejorar mi Web</button>
+          </div>
+
+          <input id="waClientName" type="text" oninput="refreshWaCard()" placeholder="Tu nombre o el de tu negocio..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-xs text-white focus:outline-none focus:border-[#25D366]" />
+
+          <!-- Vista previa estilo móvil WhatsApp -->
+          <div class="rounded-2xl overflow-hidden border border-slate-800">
+            <div class="bg-[#1F2C34] px-4 py-2.5 flex items-center justify-between text-xs">
+              <span class="font-bold text-white flex items-center gap-1.5">Samuel (braruu) <i data-lucide="badge-check" class="w-3.5 h-3.5 text-[#25D366]"></i></span>
+              <span class="font-mono-tech text-[10px] text-[#25D366]">+34 640 581 290</span>
+            </div>
+            <div class="wa-bg p-4">
+              <div class="bg-[#005C4B] text-white p-3 rounded-2xl rounded-tr-sm text-xs leading-relaxed ml-auto max-w-[92%]">
+                <p id="waPreviewBox"></p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openMainWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold py-4 rounded-2xl text-xs uppercase tracking-widest transition flex items-center justify-center gap-2 shadow-lg active:scale-95">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Abrir WhatsApp (+34 640 581 290) →
+          </button>
+        </div>
+
+        <!-- Columna Derecha: Contacto Directo por Correo (bbraruu@gmail.com) -->
+        <div id="contacto" class="lg:col-span-6 bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono-tech text-xs font-bold uppercase text-sky-400">// Correo Directo</span>
+            <div class="flex items-center gap-2">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="font-mono-tech text-xs text-sky-400 underline">bbraruu@gmail.com</a>
+              <button type="button" onclick="copiarMiCorreo()" id="btnCopyMail" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg font-bold">Copiar</button>
+            </div>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Envíame un mensaje directo
+          </h2>
+
+          <form id="portfolioMailForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-3.5">
+            <input type="hidden" name="_subject" value="Nuevo Cliente desde Portafolio Samuel (braruu)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+
+            <input type="text" id="pMailName" name="Nombre" required placeholder="Tu nombre" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+            <input type="email" id="pMailFrom" name="Email" required placeholder="Tu correo electrónico" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+            <textarea id="pMailBody" name="Mensaje" rows="4" required placeholder="Cuéntame qué web necesitas..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit" class="btn-cyber text-slate-950 font-extrabold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Enviar Automático
+              </button>
+              <button type="button" onclick="abrirGmailPortfolio()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                <i data-lucide="mail-plus" class="w-4 h-4 text-sky-400"></i> Abrir Gmail Web
+              </button>
+            </div>
+          </form>
+          <p id="pMailStatus" class="hidden text-xs text-emerald-400 font-semibold"></p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 2: PANEL PRIVADO DEL BOT (ORGANIZADO + 1-CLIC WHATSAPP)         -->
+  <!-- ===================================================================== -->
+  <section id="vistaBot" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+      <div>
+        <span class="text-[10px] font-mono-tech uppercase text-emerald-400 font-bold">CRM DE PROSPECCIÓN • SAMUEL (BRARUU)</span>
+        <h2 class="text-xl font-extrabold text-white">📋 Clientes Sin Web Detectados</h2>
+        <p id="statusMsg" class="text-xs text-slate-400 mt-0.5">Cargando clientes_sin_web.csv...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+          📂 Subir CSV
+          <input type="file" id="csvManual" accept=".csv" class="hidden" />
+        </label>
+        <button onclick="cargarCSVAutomatico()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition">
+          🔄 Actualizar
+        </button>
       </div>
     </div>
 
-    <!-- Personalizador de Mensaje Automático (Con tu Portafolio, sin correo) -->
+    <!-- Contadores -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <p class="text-[11px] text-slate-400">Total Leads</p>
+        <p id="cntTotal" class="text-2xl font-extrabold text-white">0</p>
+      </div>
+      <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5">
+        <p class="text-[11px] text-emerald-300">Con WhatsApp</p>
+        <p id="cntWa" class="text-2xl font-extrabold text-emerald-400">0</p>
+      </div>
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3.5">
+        <p class="text-[11px] text-amber-300">Por Contactar</p>
+        <p id="cntPend" class="text-2xl font-extrabold text-amber-400">0</p>
+      </div>
+      <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3.5">
+        <p class="text-[11px] text-sky-300">Contactados ✓</p>
+        <p id="cntDone" class="text-2xl font-extrabold text-sky-400">0</p>
+      </div>
+    </div>
+
+    <!-- Editor de Mensaje Automático de WhatsApp -->
     <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4" open>
-      <summary class="text-xs font-bold text-emerald-400 cursor-pointer flex flex-wrap items-center justify-between gap-2">
-        <span>✏️ Mensaje automático con tu Portafolio (sin correo — todo está en tu web)</span>
-        <span class="text-slate-400 font-normal">Variables: {negocio}, {ciudad}, {link}</span>
+      <summary class="text-xs font-bold text-emerald-400 cursor-pointer flex items-center justify-between">
+        <span>✏️ Mensaje automático de WhatsApp (usa {negocio} y {link})</span>
+        <span class="text-slate-400 font-normal">Se guarda solo</span>
       </summary>
-      <div class="mt-3 grid md:grid-cols-12 gap-3">
-        <div class="md:col-span-5 space-y-2">
-          <label class="block text-[11px] font-bold text-slate-400 uppercase">Enlace de tu Portafolio (index.html)</label>
-          <input id="linkDemo" type="text" oninput="guardarConfig()" placeholder="https://tu-usuario.github.io/tu-repo/" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-sky-300 font-mono focus:outline-none focus:border-emerald-400" />
-          <p class="text-[11px] text-slate-400">Si subes este archivo junto a <code>index.html</code> en GitHub Pages, detecta tu enlace automáticamente.</p>
-        </div>
-        <div class="md:col-span-7 space-y-2">
-          <label class="block text-[11px] font-bold text-slate-400 uppercase">Texto del Mensaje Automático</label>
-          <textarea id="tplMensaje" rows="3" oninput="guardarConfig()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-emerald-400"></textarea>
-        </div>
+      <div class="mt-3 space-y-2.5">
+        <input id="demoLinkInput" type="text" oninput="guardarPlantilla()" placeholder="Enlace de tu portafolio o Fiverr" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-sky-300 font-mono" />
+        <textarea id="plantillaMsg" rows="3" oninput="guardarPlantilla()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200"></textarea>
       </div>
     </details>
 
-    <!-- Buscador y Filtros Organizados -->
+    <!-- Buscador y Filtros -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-      <div class="grid sm:grid-cols-12 gap-3">
-        <input id="buscador" type="text" oninput="render()" placeholder="🔍 Buscar negocio, teléfono o sector..." class="sm:col-span-5 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
-        <select id="filtroCiudad" onchange="render()" class="sm:col-span-3 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
-          <option value="all">Todas las ciudades</option>
-        </select>
-        <select id="filtroSector" onchange="render()" class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
-          <option value="all">Todos los sectores</option>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <input id="searchInput" type="text" oninput="render()" placeholder="🔍 Buscar negocio, teléfono o ciudad..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+        <select id="sectorFilter" onchange="render()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+          <option value="all">Todas las búsquedas</option>
         </select>
       </div>
-
       <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="setTab('pendientes', this)" class="t-btn bg-emerald-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl transition">Pendientes</button>
-        <button onclick="setTab('wa', this)" class="t-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl transition">Solo WhatsApp (124)</button>
-        <button onclick="setTab('fijo', this)" class="t-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl transition">Solo Fijo (82)</button>
-        <button onclick="setTab('contactados', this)" class="t-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl transition">Contactados ✓</button>
-        <button onclick="setTab('todos', this)" class="t-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl transition">Todos (206)</button>
+        <button onclick="setFiltro('pendientes', this)" class="f-btn bg-emerald-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl">Pendientes</button>
+        <button onclick="setFiltro('wa', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Solo WhatsApp</button>
+        <button onclick="setFiltro('fijo', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Solo Fijo</button>
+        <button onclick="setFiltro('contactados', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Contactados ✓</button>
+        <button onclick="setFiltro('todos', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Todos</button>
       </div>
     </div>
 
-    <!-- Grid de Tarjetas de Clientes -->
-    <div id="gridClientes" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-  </main>
+    <div id="leadsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#04060D] border-t border-slate-900 pt-10 pb-56 sm:pb-16 px-4 sm:px-6 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display text-lg font-bold text-white">Samuel <span class="text-sky-400">(braruu)</span> • Web Design Studio</p>
+        <p class="mt-1">WhatsApp: <a href="https://wa.me/34640581290" target="_blank" class="text-[#25D366] font-bold">+34 640 581 290</a> • Email: <a href="mailto:bbraruu@gmail.com" class="text-sky-400 underline">bbraruu@gmail.com</a></p>
+      </div>
+      <p class="text-slate-500">© 2026 Samuel (braruu) • Fiverr: @braruu</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOT 3D GRANDE CON PANTALLA "Braruu" + TERMINAL DE INFO INTEGRADO      -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-3 right-3 sm:bottom-4 sm:right-5 z-50 flex flex-col items-end">
+
+    <!-- Robot 3D Grande Flotante (150px móvil / 184px PC) -->
+    <div onclick="spinStudioBot(); toggleTerminalBox(true);" class="group relative cursor-pointer flex flex-col items-center select-none -mb-2 z-10" title="Clic para girar o abrir consola de Braruu">
+      <div id="bot3dBox" class="w-[146px] h-[154px] sm:w-[184px] sm:h-[192px] relative flex items-center justify-center drop-shadow-[0_14px_26px_rgba(56,189,248,0.45)] hover:scale-105 active:scale-95 transition-transform duration-300"></div>
+    </div>
+
+    <!-- Apartado de Info Estilo Terminal Debajo del Bot (como en la captura) -->
+    <div id="botTerminalBox" class="animate-hub-open w-[275px] sm:w-[320px] bg-[#070D19]/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-sky-400/40 overflow-hidden">
+      <!-- Barra superior de la consola -->
+      <div class="bg-[#0B1324] border-b border-slate-800 px-3.5 py-2 flex items-center justify-between">
+        <div>
+          <p class="font-mono-tech text-[11px] font-bold text-white leading-none">braruu@portafolio</p>
+          <p class="font-mono-tech text-[9px] text-emerald-400 mt-0.5">● online • web studio</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="spinStudioBot()" title="Girar 3D" class="text-slate-400 hover:text-sky-400 p-1 rounded transition text-xs">⚡</button>
+          <button onclick="cycleBotNeon()" title="Cambiar color neón" class="text-slate-400 hover:text-amber-400 p-1 rounded transition text-xs">🎨</button>
+          <button onclick="toggleTerminalBox(false)" title="Minimizar consola" class="text-slate-400 hover:text-white p-1 rounded transition">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Líneas estilo consola -->
+      <div class="p-3.5 font-mono-tech text-[11px] leading-relaxed space-y-1 bg-[#060913]/90">
+        <p class="text-slate-400">braruu@portafolio:~$ <span class="text-white font-bold">iniciar</span></p>
+        <p class="text-slate-400">cargando proyectos...</p>
+        <p class="text-slate-300">webs_demo: <span class="text-emerald-400 font-bold">3 activas</span></p>
+        <p class="text-slate-300">tarifas: <span class="text-sky-400 font-bold">30 € | 50 € | 75 €</span></p>
+        <p class="text-slate-300">whatsapp: <span class="text-[#25D366] font-bold">+34 640 581 290</span></p>
+        <p class="text-slate-300">sistemas: <span class="text-emerald-400 font-bold">listos</span></p>
+        <p class="text-slate-400 pt-0.5">braruu@portafolio:~$ <span class="inline-block w-2 h-3 bg-emerald-400 align-middle term-cursor"></span></p>
+        <p class="text-sky-400 text-[10px]">&gt; visitante detectado</p>
+      </div>
+
+      <!-- Botones rápidos integrados en la consola -->
+      <div class="p-2.5 bg-[#0B1324] border-t border-slate-800 grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+        <a href="https://wa.me/34640581290?text=Hola%20Samuel%20(braruu)%2C%20vengo%20de%20tu%20portafolio%20y%20quiero%20info." target="_blank" class="bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold py-1.5 px-2 rounded-lg text-center transition">
+          WhatsApp
+        </a>
+        <a href="#demos" onclick="cambiarVista('portfolio')" class="bg-slate-800 hover:bg-slate-700 text-sky-300 py-1.5 px-2 rounded-lg text-center transition">
+          3 Webs
+        </a>
+        <a href="#cotizador" onclick="cambiarVista('portfolio')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 py-1.5 px-2 rounded-lg text-center transition">
+          30€-75€
+        </a>
+      </div>
+    </div>
+
+  </div>
 
   <script>
-    const LEADS = [{"id": "lead_0_34601352739", "negocio": "Academia Acros", "ciudad": "Badajoz", "sector": "Academias", "busqueda": "academias Badajoz", "valoracion": "5,0", "telefono": "34601352739", "esWa": true, "maps": "https://www.google.com/maps/place/Academia+Acros/data=!4m7!3m6!1s0xd16e50bbc0f7241:0x1c355cb73029b1f7!8m2!3d38.8694619!4d-6.9756666!16s%2Fg%2F11y927hf37!19sChIJQXIPvAvlFg0R97EpMLdcNRw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_1_34622631508", "negocio": "Sede Ataraxia - Urban Dance Studio Badajoz", "ciudad": "Badajoz", "sector": "Academias", "busqueda": "academias Badajoz", "valoracion": "4,9", "telefono": "34622631508", "esWa": true, "maps": "https://www.google.com/maps/place/Sede+Ataraxia+-+Urban+Dance+Studio+Badajoz/data=!4m7!3m6!1s0xd16e588a6035063:0xfd4f3c009900b4d1!8m2!3d38.8741728!4d-6.9519521!16s%2Fg%2F11k6ywnx58!19sChIJY1ADpojlFg0R0bQAmQA8T_0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_2_34670605086", "negocio": "Academia Tizas", "ciudad": "Badajoz", "sector": "Academias", "busqueda": "academias Badajoz", "valoracion": "4,4", "telefono": "34670605086", "esWa": true, "maps": "https://www.google.com/maps/place/Academia+Tizas/data=!4m7!3m6!1s0xd16e5faf15ced97:0x4b881f6287f50c64!8m2!3d38.8738116!4d-6.9788386!16s%2Fg%2F11h_mzls14!19sChIJl-1c8frlFg0RZAz1h2IfiEs?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_3_34690141524", "negocio": "El Brocense Academias Badajoz", "ciudad": "Badajoz", "sector": "Academias", "busqueda": "academias Badajoz", "valoracion": "1,7", "telefono": "34690141524", "esWa": true, "maps": "https://www.google.com/maps/place/El+Brocense+Academias+Badajoz/data=!4m7!3m6!1s0xd16e41834d88195:0x3caf46948c6a07b3!8m2!3d38.87146!4d-6.98798!16s%2Fg%2F11clhs2stq!19sChIJlYHYNBjkFg0RswdqjJRGrzw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_4_34637876036", "negocio": "GR ASESORES", "ciudad": "Badajoz", "sector": "Asesorias", "busqueda": "asesorias Badajoz", "valoracion": "5,0", "telefono": "34637876036", "esWa": true, "maps": "https://www.google.com/maps/place/GR+ASESORES/data=!4m7!3m6!1s0xd16e576dc819543:0xb1a5be7e00b6bc1f!8m2!3d38.8686669!4d-6.9892845!16s%2Fg%2F11lgyyf97j!19sChIJQ5WB3HblFg0RH7y2AH6-pbE?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_5_34615423445", "negocio": "Asesorías en Badajoz", "ciudad": "Badajoz", "sector": "Asesorias", "busqueda": "asesorias Badajoz", "valoracion": "5,0", "telefono": "34615423445", "esWa": true, "maps": "https://www.google.com/maps/place/Asesor%C3%ADas+en+Badajoz/data=!4m7!3m6!1s0xd16e5ee4ec38655:0x58d3c54a7c7d3648!8m2!3d38.8702945!4d-6.9926055!16s%2Fg%2F11rn7fw2zp!19sChIJVYbDTu7lFg0RSDZ9fErF01g?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_6_34615896512", "negocio": "Consulting Asesores- Asesorías en Badajoz", "ciudad": "Badajoz", "sector": "Asesorias", "busqueda": "asesorias Badajoz", "valoracion": "5,0", "telefono": "34615896512", "esWa": true, "maps": "https://www.google.com/maps/place/Consulting+Asesores-+Asesor%C3%ADas+en+Badajoz/data=!4m7!3m6!1s0xd16e579bf235dfd:0xee2acef2feeb618f!8m2!3d38.8729179!4d-6.976849!16s%2Fg%2F11s3s6h0m6!19sChIJ_V0jv3nlFg0Rj2Hr_vLOKu4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_7_34692022163", "negocio": "CAR ASESORES ASESORIA BADAJOZ", "ciudad": "Badajoz", "sector": "Asesorias", "busqueda": "asesorias Badajoz", "valoracion": "", "telefono": "34692022163", "esWa": true, "maps": "https://www.google.com/maps/place/CAR+ASESORES+ASESORIA+BADAJOZ/data=!4m7!3m6!1s0xd16e418a7f33435:0x15ffc4cc746cfeab!8m2!3d38.8729583!4d-6.9707636!16s%2Fg%2F11cnbqnp1d!19sChIJNTTzpxjkFg0Rq_5sdMzE_xU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_8_34697435082", "negocio": "Cafetería El Patio de Aveiro", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "5,0", "telefono": "34697435082", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+El+Patio+de+Aveiro/data=!4m7!3m6!1s0xd16e50018b474db:0xd33c55a4abc23356!8m2!3d38.8641148!4d-6.9728835!16s%2Fg%2F11z3zwfdhq!19sChIJ23S0GADlFg0RVjPCq6RVPNM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_9_34652980011", "negocio": "Café Bar Lory’s", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,8", "telefono": "34652980011", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Bar+Lory%E2%80%99s/data=!4m7!3m6!1s0xd16e5717e3f115b:0xe7124baded9fb00b!8m2!3d38.8662044!4d-6.9737382!16s%2Fg%2F11sszc47j2!19sChIJWxE_fnHlFg0RC7Cf7a1LEuc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_10_34622003264", "negocio": "The Cereal Café", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,8", "telefono": "34622003264", "esWa": true, "maps": "https://www.google.com/maps/place/The+Cereal+Caf%C3%A9/data=!4m7!3m6!1s0xd16e52ea0b86c15:0x4773d6cbaecff49!8m2!3d38.8725336!4d-6.9732754!16s%2Fg%2F11r1x4rqhc!19sChIJFWy4oC7lFg0RSf_sumw9dwQ?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_11_34675533907", "negocio": "Cafetería Los Arrayanes", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,7", "telefono": "34675533907", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Los+Arrayanes/data=!4m7!3m6!1s0xd16e429f047cb49:0xa3acd8145c6aa72d!8m2!3d38.8640534!4d-6.9698017!16s%2Fg%2F11ddzrmprn!19sChIJSctH8CnkFg0RLadqXBTYrKM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_12_34640683884", "negocio": "Parada Lisboa", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,6", "telefono": "34640683884", "esWa": true, "maps": "https://www.google.com/maps/place/Parada+Lisboa/data=!4m7!3m6!1s0xd16e5005b97ca95:0x3fbafe8f9fde5a67!8m2!3d38.8776!4d-6.97388!16s%2Fg%2F11yr2p16fj!19sChIJlcqXWwDlFg0RZ1ren4_-uj8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_13_34640916924", "negocio": "Café Bar Sana Tentación", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,6", "telefono": "34640916924", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Bar+Sana+Tentaci%C3%B3n/data=!4m7!3m6!1s0xd16e581f449b3eb:0xd57d82809bc14d66!8m2!3d38.8663589!4d-6.9828488!16s%2Fg%2F11grvn4ctp!19sChIJ67NJ9IHlFg0RZk3Bm4CCfdU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_14_34695122030", "negocio": "Café Bar Virgen de Bótoa", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,5", "telefono": "34695122030", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Bar+Virgen+de+B%C3%B3toa/data=!4m7!3m6!1s0xd16e5a2c3619751:0x565e58833db8570d!8m2!3d38.8672011!4d-6.9669163!16s%2Fg%2F11h4qj11x0!19sChIJUZdhw6LlFg0RDVe4PYNYXlY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_15_34622358070", "negocio": "Cafetería Don Café", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,5", "telefono": "34622358070", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Don+Caf%C3%A9/data=!4m7!3m6!1s0xd16e4292f0c55b1:0x8c8b56a043864ab5!8m2!3d38.8678276!4d-6.9714455!16s%2Fg%2F11bzz626zy!19sChIJsVUMLynkFg0RtUqGQ6BWi4w?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_16_34679659546", "negocio": "La Tentación de Rafa", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,5", "telefono": "34679659546", "esWa": true, "maps": "https://www.google.com/maps/place/La+Tentaci%C3%B3n+de+Rafa/data=!4m7!3m6!1s0xd16e5c646467925:0x9e52254fca53fea6!8m2!3d38.8712351!4d-6.989088!16s%2Fg%2F11s8g_r_77!19sChIJJXlGRsblFg0Rpv5Tyk8lUp4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_17_34691266988", "negocio": "Cafetería Tristana", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,2", "telefono": "34691266988", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Tristana/data=!4m7!3m6!1s0xd16e430dfa97651:0x357f42bf7c2e40c8!8m2!3d38.8775062!4d-6.9717925!16s%2Fg%2F11b7c4555n!19sChIJUXap3zDkFg0RyEAufL9CfzU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_18_34607899590", "negocio": "Bada Inox Carpintería Metálica", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "5,0", "telefono": "34607899590", "esWa": true, "maps": "https://www.google.com/maps/place/Bada+Inox+Carpinter%C3%ADa+Met%C3%A1lica/data=!4m7!3m6!1s0xd16e6a3d255b7ed:0x5089361a861309d8!8m2!3d38.8564782!4d-6.9882094!16s%2Fg%2F11n__c0n6m!19sChIJ7bdV0qPmFg0R2AkThho2iVA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_19_34637528415", "negocio": "Axis Carpinteria", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "5,0", "telefono": "34637528415", "esWa": true, "maps": "https://www.google.com/maps/place/Axis+Carpinteria/data=!4m7!3m6!1s0xd16e47c147d9a65:0x35d202fd63ee892b!8m2!3d38.8988576!4d-7.0002937!16s%2Fg%2F11g6ml8_rn!19sChIJZZp9FHzkFg0RK4nuY_0C0jU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_20_34655637459", "negocio": "Aluminios Moma", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "5,0", "telefono": "34655637459", "esWa": true, "maps": "https://www.google.com/maps/place/Aluminios+Moma/data=!4m7!3m6!1s0xd16e5caf52799c1:0x3f3f9c5dd9044f1c!8m2!3d38.8729989!4d-6.9403484!16s%2Fg%2F11vcblfxh3!19sChIJwZkn9crlFg0RHE8E2V2cPz8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_21_34619881478", "negocio": "Aluminios Ortiz", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "4,8", "telefono": "34619881478", "esWa": true, "maps": "https://www.google.com/maps/place/Aluminios+Ortiz/data=!4m7!3m6!1s0xd16e5f49294baa9:0xc58998b056c6cfdf!8m2!3d38.8741875!4d-6.9502028!16s%2Fg%2F11v0fb5tkx!19sChIJqbqUkvTlFg0R38_GVrCYicU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_22_34642770943", "negocio": "Luis Miguel Morales González", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "4,0", "telefono": "34642770943", "esWa": true, "maps": "https://www.google.com/maps/place/Luis+Miguel+Morales+Gonz%C3%A1lez/data=!4m7!3m6!1s0xd16e5ce16d9d5e1:0xd9a99d2071ebcf18!8m2!3d38.8752724!4d-6.9573786!16s%2Fg%2F11btlv270b!19sChIJ4dXZFs7lFg0RGM_rcSCdqdk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_23_34669866734", "negocio": "Carpinteria Badajoz Ebex", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "3,7", "telefono": "34669866734", "esWa": true, "maps": "https://www.google.com/maps/place/Carpinteria+Badajoz+Ebex/data=!4m7!3m6!1s0xd16ef6a608dd45d:0xe53c4a1cd92180b2!8m2!3d38.889223!4d-6.9027713!16s%2Fg%2F11c530ysvk!19sChIJXdSNYGrvFg0RsoAh2RxKPOU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_24_34675875995", "negocio": "Carpintería Francisco Torrado", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "", "telefono": "34675875995", "esWa": true, "maps": "https://www.google.com/maps/place/Carpinter%C3%ADa+Francisco+Torrado/data=!4m7!3m6!1s0xd16e5db753f9879:0x1ee7e4340d4ed830!8m2!3d35.67445!4d-6.8143!16s%2Fg%2F11f2sfk6nk!19sChIJeZg_ddvlFg0RMNhODTTk5x4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_25_34613171365", "negocio": "DÚO CLINIC BADAJOZ, MEDICINA ESTÉTICA Y SALUD", "ciudad": "Badajoz", "sector": "Centros de estetica", "busqueda": "centros de estetica Badajoz", "valoracion": "5,0", "telefono": "34613171365", "esWa": true, "maps": "https://www.google.com/maps/place/D%C3%9AO+CLINIC+BADAJOZ,+MEDICINA+EST%C3%89TICA+Y+SALUD/data=!4m7!3m6!1s0xd16e56990943743:0xbd4650f69241d3ee!8m2!3d38.8757547!4d-6.9750113!16s%2Fg%2F11z9gw5427!19sChIJQzeUkGnlFg0R7tNBkvZQRr0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_26_34646850498", "negocio": "Centro estético & belleza Mónica carrijo", "ciudad": "Badajoz", "sector": "Centros de estetica", "busqueda": "centros de estetica Badajoz", "valoracion": "4,7", "telefono": "34646850498", "esWa": true, "maps": "https://www.google.com/maps/place/Centro+est%C3%A9tico+%26+belleza+M%C3%B3nica+carrijo/data=!4m7!3m6!1s0xd16e5373e80f643:0xebc4713e92a46ee0!8m2!3d38.8869778!4d-6.9826032!16s%2Fg%2F11nw5wd32k!19sChIJQ_aAPjflFg0R4G6kkj5xxOs?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_27_34675029238", "negocio": "Julia Álvarez nails&Hair.SEMILAC", "ciudad": "Badajoz", "sector": "Centros de estetica", "busqueda": "centros de estetica Badajoz", "valoracion": "4,6", "telefono": "34675029238", "esWa": true, "maps": "https://www.google.com/maps/place/Julia+%C3%81lvarez+nails%26Hair.SEMILAC/data=!4m7!3m6!1s0xd16e57e82c1cf6b:0xc638f1b0aae5ed36!8m2!3d38.8788188!4d-6.9543806!16s%2Fg%2F11r2gn21dz!19sChIJa8_Bgn7lFg0RNu3lqrDxOMY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_28_34696206414", "negocio": "Depilife | Badajoz", "ciudad": "Badajoz", "sector": "Centros de estetica", "busqueda": "centros de estetica Badajoz", "valoracion": "4,3", "telefono": "34696206414", "esWa": true, "maps": "https://www.google.com/maps/place/Depilife+%7C+Badajoz/data=!4m7!3m6!1s0xd16e52d7be6ba57:0xf43676eabd5e71c8!8m2!3d38.872973!4d-6.9755144!16s%2Fg%2F11wqy2_sw4!19sChIJV7rmey3lFg0RyHFevep2NvQ?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_29_34691115000", "negocio": "BIOMEDICAL DENTAL & AESTHETIC", "ciudad": "Badajoz", "sector": "Dentistas", "busqueda": "dentistas Badajoz", "valoracion": "5,0", "telefono": "34691115000", "esWa": true, "maps": "https://www.google.com/maps/place/BIOMEDICAL+DENTAL+%26+AESTHETIC/data=!4m7!3m6!1s0xd16e5d9dccf2531:0xd845c3ae2703312e!8m2!3d38.8809094!4d-6.9710497!16s%2Fg%2F11wp4d75c4!19sChIJMSXP3NnlFg0RLjEDJ67DRdg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_30_34662930015", "negocio": "Electricista badajoz", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "5,0", "telefono": "34662930015", "esWa": true, "maps": "https://www.google.com/maps/place/Electricista+badajoz/data=!4m7!3m6!1s0x286f94393d9b742d:0xbd51d39b36d67385!8m2!3d38.8781636!4d-6.9659073!16s%2Fg%2F11zgsfz01q!19sChIJLXSbPTmUbygRhXPWNpvTUb0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_31_34604104406", "negocio": "Electricista Badajoz ebenezer", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "5,0", "telefono": "34604104406", "esWa": true, "maps": "https://www.google.com/maps/place/Electricista+Badajoz+ebenezer/data=!4m7!3m6!1s0xd16e5b1e22d8b57:0xc7c45b3f9959ee2d!8m2!3d38.8793188!4d-6.9695174!16s%2Fg%2F11m6rytdx4!19sChIJV4st4rHlFg0RLe5ZmT9bxMc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_32_34686621510", "negocio": "CABE carlos beltran", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "5,0", "telefono": "34686621510", "esWa": true, "maps": "https://www.google.com/maps/place/CABE+carlos+beltran/data=!4m7!3m6!1s0xd16e57fbf434047:0xee3faa9bcc6d512e!8m2!3d38.8725431!4d-6.9589353!16s%2Fg%2F11n9686ylm!19sChIJR0BDv3_lFg0RLlFtzJuqP-4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_33_34682710193", "negocio": "Badaenergy S.L.", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "5,0", "telefono": "34682710193", "esWa": true, "maps": "https://www.google.com/maps/place/Badaenergy+S.L./data=!4m7!3m6!1s0xd16e54486d8adfd:0x5b7336eb4386ca22!8m2!3d38.8713422!4d-6.9822641!16s%2Fg%2F11px8vkd4p!19sChIJ_a3YhkTlFg0RIsqGQ-s2c1s?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_34_34691415634", "negocio": "Marinsa", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "4,8", "telefono": "34691415634", "esWa": true, "maps": "https://www.google.com/maps/place/Marinsa/data=!4m7!3m6!1s0xd16e42315e20005:0x5dbf0770dd83ae19!8m2!3d38.8735844!4d-6.9845807!16s%2Fg%2F11cktd6yf7!19sChIJBQDiFSPkFg0RGa6D3XAHv10?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_35_34607927629", "negocio": "Urbano Montajes Eléctricos", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "", "telefono": "34607927629", "esWa": true, "maps": "https://www.google.com/maps/place/Urbano+Montajes+El%C3%A9ctricos/data=!4m7!3m6!1s0x66c9e3221a20d8fd:0xfdfb9e55f5189f73!8m2!3d38.8746147!4d-6.95628!16s%2Fg%2F11rgrtwpwx!19sChIJ_dggGiLjyWYRc58Y9VWe-_0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_36_34634446819", "negocio": "Álvaro Torres Fisioterapia. SALUDFIT.", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "5,0", "telefono": "34634446819", "esWa": true, "maps": "https://www.google.com/maps/place/%C3%81lvaro+Torres+Fisioterapia.+SALUDFIT./data=!4m7!3m6!1s0xd16e5923751318f:0x9af4cd1c021e23f7!8m2!3d38.8715845!4d-6.9665381!16s%2Fg%2F11mlbb8psv!19sChIJjzFRN5LlFg0R9yMeAhzN9Jo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_37_34663441280", "negocio": "Clínica de Fisioterapia Fisiovida", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "5,0", "telefono": "34663441280", "esWa": true, "maps": "https://www.google.com/maps/place/Cl%C3%ADnica+de+Fisioterapia+Fisiovida/data=!4m7!3m6!1s0xd16e4250af174cd:0x7dacf3ec0e321e5b!8m2!3d38.8686853!4d-6.9725044!16s%2Fg%2F11cmfxg6v3!19sChIJzXTxCiXkFg0RWx4yDuzzrH0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_38_34624897124", "negocio": "BALANCE CENTER by C Fisioterapia", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "5,0", "telefono": "34624897124", "esWa": true, "maps": "https://www.google.com/maps/place/BALANCE+CENTER+by+C+Fisioterapia/data=!4m7!3m6!1s0xd16e56a8eae57df:0xeaa1e0970a396a8!8m2!3d38.8636703!4d-6.9704713!16s%2Fg%2F11sy717xjh!19sChIJ31eujmrlFg0RqJajcAkeqg4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_39_34665806046", "negocio": "Fisioterapia LOURDES BENÍTEZ", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "5,0", "telefono": "34665806046", "esWa": true, "maps": "https://www.google.com/maps/place/Fisioterapia+LOURDES+BEN%C3%8DTEZ/data=!4m7!3m6!1s0xd16e5cfa1091f03:0x75b054ed9aed61c8!8m2!3d38.8793302!4d-6.974298!16s%2Fg%2F11mv4q_c1j!19sChIJAx8Joc_lFg0RyGHtmu1UsHU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_40_34644651074", "negocio": "Fisioterapia Alberto Arcones", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "5,0", "telefono": "34644651074", "esWa": true, "maps": "https://www.google.com/maps/place/Fisioterapia+Alberto+Arcones/data=!4m7!3m6!1s0xd16e5f3f6812627:0xf73d736a99a9c568!8m2!3d38.8688303!4d-6.9735513!16s%2Fg%2F11hf8d0z8d!19sChIJJyaB9vPlFg0RaMWpmWpzPfc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_41_34611770210", "negocio": "Fisioterapia Blanca Zarza", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "5,0", "telefono": "34611770210", "esWa": true, "maps": "https://www.google.com/maps/place/Fisioterapia+Blanca+Zarza/data=!4m7!3m6!1s0xd16e500545d9787:0xd71f6f461243ef42!8m2!3d38.869353!4d-6.972655!16s%2Fg%2F11y39j75j5!19sChIJh5ddVADlFg0RQu9DEkZvH9c?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_42_34611849626", "negocio": "Centro Henko Fisioterapia y Salud | Sofía Álvarez", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "4,9", "telefono": "34611849626", "esWa": true, "maps": "https://www.google.com/maps/place/Centro+Henko+Fisioterapia+y+Salud+%7C+Sof%C3%ADa+%C3%81lvarez/data=!4m7!3m6!1s0xd16e5ba45d80edb:0xd0ea4be878ba01fc!8m2!3d38.8685239!4d-6.9848957!16s%2Fg%2F11y8v56fly!19sChIJ2w7YRbrlFg0R_AG6eOhL6tA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_43_34620587972", "negocio": "Climatizaciones, Calefacción, Fontanería y Energía Solar Termica Ferrera", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "5,0", "telefono": "34620587972", "esWa": true, "maps": "https://www.google.com/maps/place/Climatizaciones,+Calefacci%C3%B3n,+Fontaner%C3%ADa+y+Energ%C3%ADa+Solar+Termica+Ferrera/data=!4m7!3m6!1s0xd16e56e567cf8c5:0x866007ecd7f1e8ca!8m2!3d38.8748818!4d-6.9671667!16s%2Fg%2F11l0f9npx1!19sChIJxfh8Vm7lFg0Ryujx1-wHYIY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_44_34674239024", "negocio": "Desatascos y fontanería J.Leon", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "5,0", "telefono": "34674239024", "esWa": true, "maps": "https://www.google.com/maps/place/Desatascos+y+fontaner%C3%ADa+J.Leon/data=!4m7!3m6!1s0xd16e5b7d63ccfa9:0x5d28432d8d7bdb09!8m2!3d38.888261!4d-6.9794045!16s%2Fg%2F11m758tmh8!19sChIJqc881rflFg0RCdt7jS1DKF0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_45_34650834097", "negocio": "Fontanería Pajuelo", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "4,7", "telefono": "34650834097", "esWa": true, "maps": "https://www.google.com/maps/place/Fontaner%C3%ADa+Pajuelo/data=!4m7!3m6!1s0xd16e42c4ffcfb67:0xb0282b2dcdb4b0f8!8m2!3d38.8706671!4d-6.967093!16s%2Fg%2F1hc1cdql3!19sChIJZ_v8TyzkFg0R-LC0zS0rKLA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_46_34656556470", "negocio": "MADE Reformas y Rehabilitaciones", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "4,4", "telefono": "34656556470", "esWa": true, "maps": "https://www.google.com/maps/place/MADE+Reformas+y+Rehabilitaciones/data=!4m7!3m6!1s0xd16e53fd1be0e3d:0xfc65fbad77f6abcc!8m2!3d38.8735827!4d-6.9770018!16s%2Fg%2F11mhmv4b6t!19sChIJPQ6-0T_lFg0RzKv2d637Zfw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_47_34629493042", "negocio": "Barroso Desatascos", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "3,9", "telefono": "34629493042", "esWa": true, "maps": "https://www.google.com/maps/place/Barroso+Desatascos/data=!4m7!3m6!1s0xd16e46a1cfe1681:0xff494a204e37100a!8m2!3d38.8881381!4d-6.9861703!16s%2Fg%2F11b6drdf4d!19sChIJgRb-HGrkFg0RChA3TiBKSf8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_48_34672092234", "negocio": "A J Fontanería Albañilería", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "", "telefono": "34672092234", "esWa": true, "maps": "https://www.google.com/maps/place/A+J+Fontaner%C3%ADa+Alba%C3%B1iler%C3%ADa/data=!4m7!3m6!1s0xd16e446c3f002bf:0xa1fe2f7dcf79fee1!8m2!3d38.8870703!4d-6.9789266!16s%2Fg%2F11btmqml_1!19sChIJvwLww0bkFg0R4f55z30v_qE?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_49_34650672415", "negocio": "Cross Life Fit", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "5,0", "telefono": "34650672415", "esWa": true, "maps": "https://www.google.com/maps/place/Cross+Life+Fit/data=!4m7!3m6!1s0xd16e52cacf0ceeb:0xdbf89fb02d761d84!8m2!3d38.8786379!4d-6.9721149!16s%2Fg%2F11mm885h04!19sChIJ687wrCzlFg0RhB12LbCf-Ns?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_50_34630007653", "negocio": "NUEVO ETERNIA", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "5,0", "telefono": "34630007653", "esWa": true, "maps": "https://www.google.com/maps/place/NUEVO+ETERNIA/data=!4m7!3m6!1s0xd16e5cbc95db79f:0x828fd834db721273!8m2!3d38.8786501!4d-6.9603076!16s%2Fg%2F11vz8dtk21!19sChIJn7ddycvlFg0RcxJy2zTYj4I?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_51_34605694803", "negocio": "SportMe", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "4,9", "telefono": "34605694803", "esWa": true, "maps": "https://www.google.com/maps/place/SportMe/data=!4m7!3m6!1s0xd16e42f2fd5b457:0xbd065258d2844e1b!8m2!3d38.8699192!4d-6.9765366!16s%2Fg%2F11ddt3dvzq!19sChIJV7TVLy_kFg0RG06E0lhSBr0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_52_34656916560", "negocio": "WELLNESS STUDIO TRAINING CLUB", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "4,8", "telefono": "34656916560", "esWa": true, "maps": "https://www.google.com/maps/place/WELLNESS+STUDIO+TRAINING+CLUB/data=!4m7!3m6!1s0xd16e43183cf6aad:0x4a28ed6f53a42f1f!8m2!3d38.8778444!4d-6.9758931!16s%2Fg%2F11g_93ppv!19sChIJrWrPgzHkFg0RHy-kU2_tKEo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_53_34674084938", "negocio": "Adama Gym", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "4,8", "telefono": "34674084938", "esWa": true, "maps": "https://www.google.com/maps/place/Adama+Gym/data=!4m7!3m6!1s0xd16e42f76e309a1:0xf2c619b0b39e5a34!8m2!3d38.8706356!4d-6.9737507!16s%2Fg%2F11fxb58qjh!19sChIJoQnjdi_kFg0RNFqes7AZxvI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_54_34652241818", "negocio": "Gimnasio Olimpo", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "4,6", "telefono": "34652241818", "esWa": true, "maps": "https://www.google.com/maps/place/Gimnasio+Olimpo/data=!4m7!3m6!1s0xd16e42221856745:0x4dbeea99082934e7!8m2!3d38.8679619!4d-6.9838522!16s%2Fg%2F11cns76zsn!19sChIJRWeFISLkFg0R5zQpCJnqvk0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_55_34605375793", "negocio": "Nuria Cano asesora inmobiliaria", "ciudad": "Badajoz", "sector": "Inmobiliarias", "busqueda": "inmobiliarias Badajoz", "valoracion": "5,0", "telefono": "34605375793", "esWa": true, "maps": "https://www.google.com/maps/place/Nuria+Cano+asesora+inmobiliaria/data=!4m7!3m6!1s0xd16e54a23f0cb35:0x2be6293288adbef4!8m2!3d38.8781746!4d-6.9593374!16s%2Fg%2F11p3623_bb!19sChIJNcvwI0rlFg0R9L6tiDIp5is?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_56_34643435579", "negocio": "Inmoguadiana ciudad", "ciudad": "Badajoz", "sector": "Inmobiliarias", "busqueda": "inmobiliarias Badajoz", "valoracion": "4,8", "telefono": "34643435579", "esWa": true, "maps": "https://www.google.com/maps/place/Inmoguadiana+ciudad/data=!4m7!3m6!1s0xd16e518e160ed1f:0x7062105909bfc015!8m2!3d38.8825073!4d-6.9562696!16s%2Fg%2F11wbccg557!19sChIJH-1g4RjlFg0RFcC_CVkQYnA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_57_34633660845", "negocio": "Cerro de Reyes", "ciudad": "Badajoz", "sector": "Inmobiliarias", "busqueda": "inmobiliarias Badajoz", "valoracion": "3,9", "telefono": "34633660845", "esWa": true, "maps": "https://www.google.com/maps/place/Cerro+de+Reyes/data=!4m7!3m6!1s0xd16e5d38fcb15c5:0x7298c5bd8eaa5f02!8m2!3d38.8650034!4d-6.9576941!16s%2Fg%2F1ywqfj31f!19sChIJxRXLj9PlFg0RAl-qjr3FmHI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_58_34622794514", "negocio": "PELUQUERIA MUSSAS S&S ESTILISTAS", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "5,0", "telefono": "34622794514", "esWa": true, "maps": "https://www.google.com/maps/place/PELUQUERIA+MUSSAS+S%26S+ESTILISTAS/data=!4m7!3m6!1s0xd16e522a04f1587:0x285584ac30a202fa!8m2!3d38.8744078!4d-6.9729735!16s%2Fg%2F11mcknv73g!19sChIJhxVPoCLlFg0R-gKiMKyEVSg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_59_34613376361", "negocio": "Peluquería Cristina Morán", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "5,0", "telefono": "34613376361", "esWa": true, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Cristina+Mor%C3%A1n/data=!4m7!3m6!1s0xd16e580cad1e349:0x3d5009b7e544b660!8m2!3d38.8662693!4d-6.9739382!16s%2Fg%2F11kpnc17p_!19sChIJSePRyoDlFg0RYLZE5bcJUD0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_60_34651984842", "negocio": "Enrique Sánchez-Pareja Peluqueria de Caballeros", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "5,0", "telefono": "34651984842", "esWa": true, "maps": "https://www.google.com/maps/place/Enrique+S%C3%A1nchez-Pareja+Peluqueria+de+Caballeros/data=!4m7!3m6!1s0xd16e42f0863af31:0x9edadee7b4f065b4!8m2!3d38.8707529!4d-6.9726544!16s%2Fg%2F11cmfxfbt_!19sChIJMa9jCC_kFg0RtGXwtOfe2p4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_61_34667304957", "negocio": "LA RESISTENCIA", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "5,0", "telefono": "34667304957", "esWa": true, "maps": "https://www.google.com/maps/place/LA+RESISTENCIA/data=!4m7!3m6!1s0xd16e5a887a05fe1:0xceef86a17d0c855f!8m2!3d38.8705551!4d-6.9815614!16s%2Fg%2F11qqv7g3q5!19sChIJ4V-gh6jlFg0RX4UMfaGG784?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_62_34644230763", "negocio": "PELUQUERÍA de CABALLEROS ZAMORO", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,9", "telefono": "34644230763", "esWa": true, "maps": "https://www.google.com/maps/place/PELUQUER%C3%8DA+de+CABALLEROS+ZAMORO/data=!4m7!3m6!1s0xd16e42433a364ff:0x9fa9fe9d5c5056c!8m2!3d38.8688997!4d-6.9774923!16s%2Fg%2F11cns91f4q!19sChIJ_2SjMyTkFg0RbAXF1emf-gk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_63_34625626432", "negocio": "Rocio Terrón Hair Studio", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,8", "telefono": "34625626432", "esWa": true, "maps": "https://www.google.com/maps/place/Rocio+Terr%C3%B3n+Hair+Studio/data=!4m7!3m6!1s0xd16e5618025b663:0x57f2d98827c143b6!8m2!3d38.8679723!4d-6.9803292!16s%2Fg%2F11nxnqtwdq!19sChIJY7YlgGHlFg0RtkPBJ4jZ8lc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_64_34657571769", "negocio": "Peluqueria oriental Badajoz 东方造型", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,7", "telefono": "34657571769", "esWa": true, "maps": "https://www.google.com/maps/place/Peluqueria+oriental+Badajoz+%E4%B8%9C%E6%96%B9%E9%80%A0%E5%9E%8B/data=!4m7!3m6!1s0xd16e5d659696461:0x527db15fae0a5858!8m2!3d38.8665367!4d-6.9808232!16s%2Fg%2F11h22jgkf8!19sChIJYWRpWdblFg0RWFgKrl-xfVI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_65_34614341804", "negocio": "Salón Naz Hair & Nails", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,6", "telefono": "34614341804", "esWa": true, "maps": "https://www.google.com/maps/place/Sal%C3%B3n+Naz+Hair+%26+Nails/data=!4m7!3m6!1s0xd16e53d9664a6ff:0x6df84a07396d28dd!8m2!3d38.8781664!4d-6.9726007!16s%2Fg%2F11vyqtkbf9!19sChIJ_6Zklj3lFg0R3ShtOQdK-G0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_66_34677710381", "negocio": "EQUIPO GUERRERO PELUQUEROS", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,5", "telefono": "34677710381", "esWa": true, "maps": "https://www.google.com/maps/place/EQUIPO+GUERRERO+PELUQUEROS/data=!4m7!3m6!1s0xd16e5f2429e2b0f:0xa6ec1cf858294cc6!8m2!3d38.8760631!4d-6.9757631!16s%2Fg%2F11x82yqnch!19sChIJDyueQvLlFg0RxkwpWPgc7KY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_67_34674916214", "negocio": "Manuel López", "ciudad": "Badajoz", "sector": "Reformas", "busqueda": "reformas Badajoz", "valoracion": "5,0", "telefono": "34674916214", "esWa": true, "maps": "https://www.google.com/maps/place/Manuel+L%C3%B3pez/data=!4m7!3m6!1s0xd16e57cc97114b7:0xaceff6d07ca70fc8!8m2!3d38.865209!4d-6.9964528!16s%2Fg%2F11zc0rvz9n!19sChIJtxRxyXzlFg0RyA-nfND276w?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_68_34678763329", "negocio": "Sombradecor", "ciudad": "Badajoz", "sector": "Reformas", "busqueda": "reformas Badajoz", "valoracion": "5,0", "telefono": "34678763329", "esWa": true, "maps": "https://www.google.com/maps/place/Sombradecor/data=!4m7!3m6!1s0xd16e422fa83f2bb:0x5dcafe6ee6a0957a!8m2!3d38.8719751!4d-6.9681067!16s%2Fg%2F11b7rnddg7!19sChIJu_KD-iLkFg0RepWg5m7-yl0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_69_34617205858", "negocio": "Rosa Piscinas Y Construcciones", "ciudad": "Badajoz", "sector": "Reformas", "busqueda": "reformas Badajoz", "valoracion": "5,0", "telefono": "34617205858", "esWa": true, "maps": "https://www.google.com/maps/place/Rosa+Piscinas+Y+Construcciones/data=!4m7!3m6!1s0xd16e530845e5121:0x57f8f68704adea53!8m2!3d38.8633085!4d-6.9703335!16s%2Fg%2F11q96506rr!19sChIJIVFehDDlFg0RU-qtBIf2-Fc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_70_34646583701", "negocio": "COSEX Constructores", "ciudad": "Badajoz", "sector": "Reformas", "busqueda": "reformas Badajoz", "valoracion": "4,4", "telefono": "34646583701", "esWa": true, "maps": "https://www.google.com/maps/place/COSEX+Constructores/data=!4m7!3m6!1s0xd16e6f2948b1b67:0x8dc0a31c3e6203be!8m2!3d38.8827519!4d-6.9943704!16s%2Fg%2F11bxb9pc4f!19sChIJZxuLlPLmFg0RvgNiPhyjwI0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_71_34628477001", "negocio": "Parquet Suazo", "ciudad": "Badajoz", "sector": "Reformas", "busqueda": "reformas Badajoz", "valoracion": "4,4", "telefono": "34628477001", "esWa": true, "maps": "https://www.google.com/maps/place/Parquet+Suazo/data=!4m7!3m6!1s0xd16e4302b18a19f:0x3b370131d3bf39d!8m2!3d38.8736151!4d-6.9718197!16s%2Fg%2F11gffb5z92!19sChIJn6EYKzDkFg0RnfM7HRNwswM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_72_34646291181", "negocio": "Construcciones Sarcon", "ciudad": "Badajoz", "sector": "Reformas", "busqueda": "reformas Badajoz", "valoracion": "", "telefono": "34646291181", "esWa": true, "maps": "https://www.google.com/maps/place/Construcciones+Sarcon/data=!4m7!3m6!1s0xd16e53ee8967411:0x80e54fb7413da195!8m2!3d38.8997145!4d-6.969233!16s%2Fg%2F11gv0rn7m2!19sChIJEXSW6D7lFg0RlaE9QbdP5YA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_73_34694915619", "negocio": "Santo Grial", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,9", "telefono": "34694915619", "esWa": true, "maps": "https://www.google.com/maps/place/Santo+Grial/data=!4m7!3m6!1s0xd16e511edb4fb95:0x7f66bccbec1ae6ef!8m2!3d38.8670596!4d-6.991136!16s%2Fg%2F11z6srpz9_!19sChIJlfu07RHlFg0R7-Ya7Mu8Zn8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_74_34624769091", "negocio": "Bistroson", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,7", "telefono": "34624769091", "esWa": true, "maps": "https://www.google.com/maps/place/Bistroson/data=!4m7!3m6!1s0xd16e5004b82cbdb:0xf7b583537327bdab!8m2!3d38.877435!4d-6.971828!16s%2Fg%2F11zxxcj8b7!19sChIJ28uCSwDlFg0Rq70nc1ODtfc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_75_34601611113", "negocio": "Picón", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,6", "telefono": "34601611113", "esWa": true, "maps": "https://www.google.com/maps/place/Pic%C3%B3n/data=!4m7!3m6!1s0xd16e58ad3015a5b:0xc13760dae84c4c2e!8m2!3d38.8654564!4d-6.9773496!16s%2Fg%2F11kpl3j56f!19sChIJW1oB04rlFg0RLkxM6NpgN8E?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_76_34613809967", "negocio": "Arrocería-Restaurante \"El Blau\"", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,6", "telefono": "34613809967", "esWa": true, "maps": "https://www.google.com/maps/place/Arrocer%C3%ADa-Restaurante+%22El+Blau%22/data=!4m7!3m6!1s0xd16e5006aed3695:0x1715252e048b0b26!8m2!3d38.8767043!4d-6.9757588!16s%2Fg%2F11yn33wqbk!19sChIJlTbtagDlFg0RJguLBC4lFRc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_77_34651465545", "negocio": "La Dolores", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,6", "telefono": "34651465545", "esWa": true, "maps": "https://www.google.com/maps/place/La+Dolores/data=!4m7!3m6!1s0xd16e5906c7af0a5:0x2a146165c649d89a!8m2!3d38.8755473!4d-6.9718885!16s%2Fg%2F11x7qrf1x5!19sChIJpfB6bJDlFg0RmthJxmVhFCo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_78_34653057029", "negocio": "Bar/Restaurante Sabor Cubano", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,6", "telefono": "34653057029", "esWa": true, "maps": "https://www.google.com/maps/place/Bar%2FRestaurante+Sabor+Cubano/data=!4m7!3m6!1s0xd16e42260e595b1:0xfc6df70b6d95326b!8m2!3d38.8700504!4d-6.9842205!16s%2Fg%2F11f31q1bfz!19sChIJsZXlYCLkFg0RazKVbQv3bfw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_79_34603322153", "negocio": "Azabache Badajoz", "ciudad": "Badajoz", "sector": "Restaurantes", "busqueda": "restaurantes Badajoz", "valoracion": "4,3", "telefono": "34603322153", "esWa": true, "maps": "https://www.google.com/maps/place/Azabache+Badajoz/data=!4m7!3m6!1s0xd16e562f1d78b39:0x8feae0bbda4f0e38!8m2!3d38.8756137!4d-6.9721126!16s%2Fg%2F11sftnkxnb!19sChIJOYvX8WLlFg0ROA5P2rvg6o8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_80_34691182634", "negocio": "talleres Rs", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,8", "telefono": "34691182634", "esWa": true, "maps": "https://www.google.com/maps/place/talleres+Rs/data=!4m7!3m6!1s0x7f68788dec1a2d9:0x383c7551ab561999!8m2!3d38.8786312!4d-6.9542639!16s%2Fg%2F11z0zvww0k!19sChIJ2aLB3oiH9gcRmRlWq1F1PDg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_81_34646109492", "negocio": "Taller Mk-13", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,8", "telefono": "34646109492", "esWa": true, "maps": "https://www.google.com/maps/place/Taller+Mk-13/data=!4m7!3m6!1s0xd16e5f3a2a28761:0x5b088bf1a6dd9bc4!8m2!3d38.8664865!4d-6.977737!16s%2Fg%2F11h6mktnds!19sChIJYYeiovPlFg0RxJvdpvGLCFs?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_82_34722852193", "negocio": "RHMOTOR", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,8", "telefono": "34722852193", "esWa": true, "maps": "https://www.google.com/maps/place/RHMOTOR/data=!4m7!3m6!1s0xd16e5c6548d5921:0xc06d8f3dfe72eb90!8m2!3d38.8696379!4d-6.9715357!16s%2Fg%2F11yggfz31_!19sChIJIVmNVMblFg0RkOty_j2PbcA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_83_34646150753", "negocio": "TALLER DOMINGO MANSO E HIJOS.", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,7", "telefono": "34646150753", "esWa": true, "maps": "https://www.google.com/maps/place/TALLER+DOMINGO+MANSO+E+HIJOS./data=!4m7!3m6!1s0x4077214ebe64c5d7:0x883995f6860108d1!8m2!3d38.8570896!4d-6.9882165!16s%2Fg%2F1tcxfgjf!19sChIJ18Vkvk4hd0AR0QgBhvaVOYg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_84_34623960857", "negocio": "Servicios Veterinarios Marugate (Veterinario a domicilio)", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "5,0", "telefono": "34623960857", "esWa": true, "maps": "https://www.google.com/maps/place/Servicios+Veterinarios+Marugate+%28Veterinario+a+domicilio%29/data=!4m7!3m6!1s0xd16e5f0bc7beb93:0x1a5ff516fcadaf91!8m2!3d38.8675139!4d-6.982242!16s%2Fg%2F11yct0dy5x!19sChIJk-t7vPDlFg0Rka-t_Bb1Xxo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_85_34619651397", "negocio": "Bertomeu Veterinarios", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,9", "telefono": "34619651397", "esWa": true, "maps": "https://www.google.com/maps/place/Bertomeu+Veterinarios/data=!4m7!3m6!1s0xd16e59882812065:0x18617bc85fc66baa!8m2!3d38.8681989!4d-6.9741186!16s%2Fg%2F11svw_4wsv!19sChIJZSCBgpjlFg0RqmvGX8h7YRg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_86_34680992047", "negocio": "Clinivex Centros Veterinarios", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,4", "telefono": "34680992047", "esWa": true, "maps": "https://www.google.com/maps/place/Clinivex+Centros+Veterinarios/data=!4m7!3m6!1s0xd16e425b20ca27d:0x7bdf402986d75c7d!8m2!3d38.8700103!4d-6.9771628!16s%2Fg%2F11dxdgh7tr!19sChIJfaIMsiXkFg0RfVzXhilA33s?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_87_34617550715", "negocio": "Residencia Canina el hogar del perro", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,4", "telefono": "34617550715", "esWa": true, "maps": "https://www.google.com/maps/place/Residencia+Canina+el+hogar+del+perro/data=!4m7!3m6!1s0xd16e5cc10174e4b:0x1d0d83042389c67c!8m2!3d38.8788889!4d-6.9591667!16s%2Fg%2F11c72l1qgr!19sChIJS04XEMzlFg0RfMaJIwSDDR0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_88_34653870794", "negocio": "Café Bar El Capricho", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,9", "telefono": "34653870794", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Bar+El+Capricho/data=!4m7!3m6!1s0xd1427b4686899d7:0xeb913061eeffa6d3!8m2!3d38.9178786!4d-6.3360781!16s%2Fg%2F11ry75vsx2!19sChIJ15loaLQnFA0R06b_7mEwkes?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_89_34603839945", "negocio": "Café Bar Sabor & Tradición", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,9", "telefono": "34603839945", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Bar+Sabor+%26+Tradici%C3%B3n/data=!4m7!3m6!1s0xd14270077819ead:0x228266c6331cc902!8m2!3d38.9275436!4d-6.3477729!16s%2Fg%2F11z9gsv3xy!19sChIJrZ6BdwAnFA0RAskcM8ZmgiI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_90_34667884708", "negocio": "Mistró Cafe-Bar", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,8", "telefono": "34667884708", "esWa": true, "maps": "https://www.google.com/maps/place/Mistr%C3%B3+Cafe-Bar/data=!4m7!3m6!1s0xd14270040a2504d:0x82d3ce3f5f33ba22!8m2!3d38.912806!4d-6.3378909!16s%2Fg%2F11lw7v9hw1!19sChIJTVCiQAAnFA0RIrozXz_O04I?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_91_34639736821", "negocio": "El Escondite Café", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,7", "telefono": "34639736821", "esWa": true, "maps": "https://www.google.com/maps/place/El+Escondite+Caf%C3%A9/data=!4m7!3m6!1s0xd1426be5ef60a8f:0xf3a9d2404c331829!8m2!3d38.9176248!4d-6.3400363!16s%2Fg%2F11g6lxpr1d!19sChIJjwr2Xr4mFA0RKRgzTEDSqfM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_92_34651105715", "negocio": "Jose Cafetería Bar", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,6", "telefono": "34651105715", "esWa": true, "maps": "https://www.google.com/maps/place/Jose+Cafeter%C3%ADa+Bar/data=!4m7!3m6!1s0xd1426ec4ecafeb3:0x3ead6ac1d215f1ec!8m2!3d38.9269788!4d-6.3475414!16s%2Fg%2F11f1mgsjrz!19sChIJs_7KTuwmFA0R7PEV0sFqrT4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_93_34653610385", "negocio": "La Penúltima", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,5", "telefono": "34653610385", "esWa": true, "maps": "https://www.google.com/maps/place/La+Pen%C3%BAltima/data=!4m7!3m6!1s0xd14274978ae572d:0xe01c29292e2129a4!8m2!3d38.924711!4d-6.3751235!16s%2Fg%2F11n9xq2d2h!19sChIJLVeueEknFA0RpCkhLikpHOA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_94_34691263062", "negocio": "Acueducto romano de Mérida", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,5", "telefono": "34691263062", "esWa": true, "maps": "https://www.google.com/maps/place/Acueducto+romano+de+M%C3%A9rida/data=!4m7!3m6!1s0xd1426ebfc674dcf:0x338ac29e1788b6b9!8m2!3d38.9250827!4d-6.3486318!16s%2Fg%2F11cnb7qnlm!19sChIJz01n_OsmFA0RubaIF57CijM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_95_34603273810", "negocio": "Cafetería Reina Sofía", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,4", "telefono": "34603273810", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Reina+Sof%C3%ADa/data=!4m7!3m6!1s0xd1427fa59122ad9:0x237b1048044ee26a!8m2!3d38.9241258!4d-6.3251875!16s%2Fg%2F11px95d8wb!19sChIJ2SoSWfonFA0RauJOBEgQeyM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_96_34655461783", "negocio": "Bar Cafetería La Avenida", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,4", "telefono": "34655461783", "esWa": true, "maps": "https://www.google.com/maps/place/Bar+Cafeter%C3%ADa+La+Avenida/data=!4m7!3m6!1s0xd142743a1cdb829:0x272b4d0e9ad70590!8m2!3d38.924637!4d-6.3384988!16s%2Fg%2F11t36sfqw7!19sChIJKbjNoUMnFA0RkAXXmg5NKyc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_97_34669523981", "negocio": "Café Bar Ararat", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,4", "telefono": "34669523981", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Bar+Ararat/data=!4m7!3m6!1s0xd1427545b8e93e9:0x397be792833171e5!8m2!3d38.919543!4d-6.3442317!16s%2Fg%2F11h_5lth32!19sChIJ6ZOOW1QnFA0R5XExg5Lnezk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_98_34603603165", "negocio": "YogurSelec", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,2", "telefono": "34603603165", "esWa": true, "maps": "https://www.google.com/maps/place/YogurSelec/data=!4m7!3m6!1s0xd14271655c88329:0xaa2d77c2352c8fe3!8m2!3d38.91885!4d-6.3412815!16s%2Fg%2F11fl0w8w2f!19sChIJKYPIVRYnFA0R448sNcJ3Lao?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_99_34689472933", "negocio": "Cafetería Dulce Capriccio", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,1", "telefono": "34689472933", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Dulce+Capriccio/data=!4m7!3m6!1s0xd1427b7c9b35add:0x914ec5bbcf0465b3!8m2!3d38.918902!4d-6.3413748!16s%2Fg%2F11hg9f7ws4!19sChIJ3VqzybcnFA0Rs2UEz7vFTpE?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_100_34675537728", "negocio": "Cafetería Chocolateria Los Rosales II", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,1", "telefono": "34675537728", "esWa": true, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Chocolateria+Los+Rosales+II/data=!4m7!3m6!1s0xd14276c6e17ac31:0xd493c1640b29efa0!8m2!3d38.9248981!4d-6.3894327!16s%2Fg%2F1z44b6jy6!19sChIJMawXbmwnFA0RoO8pC2TBk9Q?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_101_34633452350", "negocio": "SinVello! Mérida | Depilación Láser Diodo", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "5,0", "telefono": "34633452350", "esWa": true, "maps": "https://www.google.com/maps/place/SinVello!+M%C3%A9rida+%7C+Depilaci%C3%B3n+L%C3%A1ser+Diodo/data=!4m7!3m6!1s0xd1427d4d5cc76bd:0x7b5acc9f3831dfaf!8m2!3d38.9187559!4d-6.3440147!16s%2Fg%2F11zz83szbw!19sChIJvXbM1dQnFA0Rr98xOJ_MWns?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_102_34722662468", "negocio": "Estética Rosa Torés", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,9", "telefono": "34722662468", "esWa": true, "maps": "https://www.google.com/maps/place/Est%C3%A9tica+Rosa+Tor%C3%A9s/data=!4m7!3m6!1s0xd1426ef7343021d:0x60ab9de92ed67ff8!8m2!3d38.9265756!4d-6.35214!16s%2Fg%2F12qfsj7g9!19sChIJHQJDc-8mFA0R-H_WLumdq2A?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_103_34605630791", "negocio": "Centro de estética Marta Manchón", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,8", "telefono": "34605630791", "esWa": true, "maps": "https://www.google.com/maps/place/Centro+de+est%C3%A9tica+Marta+Manch%C3%B3n/data=!4m7!3m6!1s0xd14270aab562d13:0x3c7f73c96ea5d65d!8m2!3d38.9202622!4d-6.3403084!16s%2Fg%2F11l1n7mn96!19sChIJEy1WqwonFA0RXdalbslzfzw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_104_34689555512", "negocio": "Centro de Estética Carmen Peña", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,4", "telefono": "34689555512", "esWa": true, "maps": "https://www.google.com/maps/place/Centro+de+Est%C3%A9tica+Carmen+Pe%C3%B1a/data=!4m7!3m6!1s0xd1426c028446d25:0x4a46cf68b8f74a84!8m2!3d38.920718!4d-6.345522!16s%2Fg%2F1tfty6cm!19sChIJJW1EKMAmFA0RhEr3uGjPRko?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_105_34600593127", "negocio": "ENVAMER / ENVASES MÉRIDA, SL", "ciudad": "Merida", "sector": "Empresas", "busqueda": "empresas Merida", "valoracion": "4,8", "telefono": "34600593127", "esWa": true, "maps": "https://www.google.com/maps/place/ENVAMER+%2F+ENVASES+M%C3%89RIDA,+SL/data=!4m7!3m6!1s0xd14271749599ba5:0xc6bb615d9b8980d9!8m2!3d38.923069!4d-6.3766841!16s%2Fg%2F11g8xjljd0!19sChIJpZtZSRcnFA0R2YCJm11hu8Y?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_106_34699425364", "negocio": "Salón Peluquería Xana", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,9", "telefono": "34699425364", "esWa": true, "maps": "https://www.google.com/maps/place/Sal%C3%B3n+Peluquer%C3%ADa+Xana/data=!4m7!3m6!1s0xd1426bf5faa54bf:0x80217c1a70fb2b89!8m2!3d38.9157407!4d-6.3437237!16s%2Fg%2F11cmfxg1ps!19sChIJv1SqX78mFA0RiSv7cBp8IYA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_107_34655211263", "negocio": "Cristian Reina Peluquero", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,9", "telefono": "34655211263", "esWa": true, "maps": "https://www.google.com/maps/place/Cristian+Reina+Peluquero/data=!4m7!3m6!1s0xd1426c0ea75bd4b:0x6949a3da414acf77!8m2!3d38.9173656!4d-6.343308!16s%2Fg%2F1pp2vcbmv!19sChIJS7116sAmFA0Rd89KQdqjSWk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_108_34696119010", "negocio": "Suárez Peluqueros", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,8", "telefono": "34696119010", "esWa": true, "maps": "https://www.google.com/maps/place/Su%C3%A1rez+Peluqueros/data=!4m7!3m6!1s0xd1426be7bfe4dab:0x7ccd99df92269fea!8m2!3d38.917842!4d-6.338891!16s%2Fg%2F1vhklth1!19sChIJq03-e74mFA0R6p8mkt-ZzXw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_109_34668565445", "negocio": "Peluquería Ana B. Sánchez", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,8", "telefono": "34668565445", "esWa": true, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Ana+B.+S%C3%A1nchez/data=!4m7!3m6!1s0xd1426eebb40aa09:0x9712f3e61414e86f!8m2!3d38.9255102!4d-6.3505922!16s%2Fg%2F11xdk27vl!19sChIJCapAu-4mFA0Rb-gUFObzEpc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_110_34667821488", "negocio": "Peluquería Mayo", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,7", "telefono": "34667821488", "esWa": true, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Mayo/data=!4m7!3m6!1s0xd1426b7610fb9d5:0x69cf7d5c88486a3c!8m2!3d38.9093907!4d-6.3401051!16s%2Fg%2F11b7lqf6_c!19sChIJ1bkPYbcmFA0RPGpIiFx9z2k?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_111_34658211964", "negocio": "Restaurante ARA Umami", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,8", "telefono": "34658211964", "esWa": true, "maps": "https://www.google.com/maps/place/Restaurante+ARA+Umami/data=!4m7!3m6!1s0xd142779e2dbb56b:0xb71e1564353706e9!8m2!3d38.9166432!4d-6.3431487!16s%2Fg%2F11w906hcc3!19sChIJa7Xb4nknFA0R6QY3NWQVHrc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_112_34613840487", "negocio": "Restaurante Santa Clara", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,7", "telefono": "34613840487", "esWa": true, "maps": "https://www.google.com/maps/place/Restaurante+Santa+Clara/data=!4m7!3m6!1s0xd142788268ddeff:0x52a83efa04c73b1a!8m2!3d38.9170273!4d-6.3469899!16s%2Fg%2F11kj44r9r9!19sChIJ_96NJognFA0RGjvHBPo-qFI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_113_34623937262", "negocio": "Cachicho Casa Benito", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,6", "telefono": "34623937262", "esWa": true, "maps": "https://www.google.com/maps/place/Cachicho+Casa+Benito/data=!4m7!3m6!1s0xd1427e17cb0824d:0x871158450106b5cd!8m2!3d38.9172563!4d-6.3444395!16s%2Fg%2F11ln3k0jt9!19sChIJTYKwfOEnFA0RzbUGAUVYEYc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_114_34630739185", "negocio": "Restaurante Llámame Lola", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,6", "telefono": "34630739185", "esWa": true, "maps": "https://www.google.com/maps/place/Restaurante+Ll%C3%A1mame+Lola/data=!4m7!3m6!1s0xd1427412f73bfc7:0xc10ec853e05afb25!8m2!3d38.908959!4d-6.3622295!16s%2Fg%2F11k2wzv7t_!19sChIJx79zL0EnFA0RJfta4FPIDsE?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_115_34698928928", "negocio": "Amare Gastrobar", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,6", "telefono": "34698928928", "esWa": true, "maps": "https://www.google.com/maps/place/Amare+Gastrobar/data=!4m7!3m6!1s0xd142728172d4137:0xb90ad0449dfd7940!8m2!3d38.9166596!4d-6.3438498!16s%2Fg%2F11w42r91j8!19sChIJN0EtFygnFA0RQHn9nUTQCrk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_116_34607680787", "negocio": "Café Joplin", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,6", "telefono": "34607680787", "esWa": true, "maps": "https://www.google.com/maps/place/Caf%C3%A9+Joplin/data=!4m7!3m6!1s0xd1426c0c2c74d9d:0x47b75849c29fa16f!8m2!3d38.9157421!4d-6.3457245!16s%2Fg%2F11csrn3b7j!19sChIJnU3HwsAmFA0Rb6GfwklYt0c?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_117_34611555122", "negocio": "Mesón brasería Terramare", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,6", "telefono": "34611555122", "esWa": true, "maps": "https://www.google.com/maps/place/Mes%C3%B3n+braser%C3%ADa+Terramare/data=!4m7!3m6!1s0xd1427591eef3fdb:0x2f30bc5b08c017f0!8m2!3d38.9255497!4d-6.3858563!16s%2Fg%2F11rqz0klxk!19sChIJ2z_vHlknFA0R8BfACFu8MC8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_118_34614405184", "negocio": "Restaurante La Tahona", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,5", "telefono": "34614405184", "esWa": true, "maps": "https://www.google.com/maps/place/Restaurante+La+Tahona/data=!4m7!3m6!1s0xd1426c1b00d2775:0xbdf9801e5ba91991!8m2!3d38.9177864!4d-6.3472786!16s%2Fg%2F11dztt0_bc!19sChIJdScNsMEmFA0RkRmpWx6A-b0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_119_34674643104", "negocio": "Restaurante Flor Ibérica", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,5", "telefono": "34674643104", "esWa": true, "maps": "https://www.google.com/maps/place/Restaurante+Flor+Ib%C3%A9rica/data=!4m7!3m6!1s0xd1426bad82fc93d:0x33570d950fc19a05!8m2!3d38.9118104!4d-6.363992!16s%2Fg%2F11dxhyqw62!19sChIJPckv2LomFA0RBZrBD5UNVzM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_120_34685904634", "negocio": "Lolita Canalla Mérida", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,4", "telefono": "34685904634", "esWa": true, "maps": "https://www.google.com/maps/place/Lolita+Canalla+M%C3%A9rida/data=!4m7!3m6!1s0xd142794a7744ed7:0x62fa63d59145b1d5!8m2!3d38.9332326!4d-6.346946!16s%2Fg%2F11z3nywvn7!19sChIJ1050p5QnFA0R1bFFkdVj-mI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_121_34623040288", "negocio": "Restaurante Luis el gordo", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,4", "telefono": "34623040288", "esWa": true, "maps": "https://www.google.com/maps/place/Restaurante+Luis+el+gordo/data=!4m7!3m6!1s0xd142790c92c0863:0x8a9badaa88ed182a!8m2!3d38.9276385!4d-6.3786716!16s%2Fg%2F11tsf8xdq7!19sChIJYwgsyZAnFA0RKhjtiKqtm4o?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_122_34601921313", "negocio": "JVZ Merida", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "4,4", "telefono": "34601921313", "esWa": true, "maps": "https://www.google.com/maps/place/JVZ+Merida/data=!4m7!3m6!1s0xd1426c08c04d769:0x49eaefa7de128509!8m2!3d38.9173882!4d-6.3438852!16s%2Fg%2F11gfh8kr62!19sChIJadcEjMAmFA0RCYUS3qfv6kk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_123_34635932031", "negocio": "altea artesania romana y decoración", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "4,1", "telefono": "34635932031", "esWa": true, "maps": "https://www.google.com/maps/place/altea+artesania+romana+y+decoraci%C3%B3n/data=!4m7!3m6!1s0xd1690e87c393805:0xdb6c00da5bcc909d!8m2!3d38.9174336!4d-6.3412736!16s%2Fg%2F1td9rsky!19sChIJBTg5fOiQFg0RnZDMW9oAbNs?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_124_34924221264", "negocio": "Zarza Diez Abogados", "ciudad": "Badajoz", "sector": "Abogados", "busqueda": "abogados Badajoz", "valoracion": "5,0", "telefono": "34924221264", "esWa": false, "maps": "https://www.google.com/maps/place/Zarza+Diez+Abogados/data=!4m7!3m6!1s0xd16e43117eba2f3:0xb769b35bc6c8c19e!8m2!3d38.8774966!4d-6.9708724!16s%2Fg%2F1tf29yv0!19sChIJ86LrFzHkFg0RnsHIxluzabc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_125_34924189776", "negocio": "Estrella Santiago Guillen Abogada", "ciudad": "Badajoz", "sector": "Abogados", "busqueda": "abogados Badajoz", "valoracion": "4,8", "telefono": "34924189776", "esWa": false, "maps": "https://www.google.com/maps/place/Estrella+Santiago+Guillen+Abogada/data=!4m7!3m6!1s0xd16e5d25201cbdb:0x7a815ce92bd1cf0c!8m2!3d38.8790479!4d-6.9691071!16s%2Fg%2F11j8sqlbv0!19sChIJ28sBUtLlFg0RDM_RK-lcgXo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_126_34924248107", "negocio": "Academia Santo Domingo", "ciudad": "Badajoz", "sector": "Academias", "busqueda": "academias Badajoz", "valoracion": "5,0", "telefono": "34924248107", "esWa": false, "maps": "https://www.google.com/maps/place/Academia+Santo+Domingo/data=!4m7!3m6!1s0xd16e4252fca63d3:0xc8489686c2eeb083!8m2!3d38.8727534!4d-6.9766413!16s%2Fg%2F1tklrtmn!19sChIJ02PKLyXkFg0Rg7DuwoaWSMg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_127_34924904004", "negocio": "Academia π", "ciudad": "Badajoz", "sector": "Academias", "busqueda": "academias Badajoz", "valoracion": "5,0", "telefono": "34924904004", "esWa": false, "maps": "https://www.google.com/maps/place/Academia+%CF%80/data=!4m7!3m6!1s0xd16e43a4595893b:0xba90653b13e5d688!8m2!3d38.8767623!4d-6.9765354!16s%2Fg%2F11dyxzvsr5!19sChIJO4mVRTrkFg0RiNblEztlkLo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_128_34924224397", "negocio": "Espada y Belmonte Asesores,Asesorias Badajoz. Fiscal y Contable", "ciudad": "Badajoz", "sector": "Asesorias", "busqueda": "asesorias Badajoz", "valoracion": "5,0", "telefono": "34924224397", "esWa": false, "maps": "https://www.google.com/maps/place/Espada+y+Belmonte+Asesores,Asesorias+Badajoz.+Fiscal+y+Contable/data=!4m7!3m6!1s0xd16e43744e86331:0x6f68e3a3085a0a14!8m2!3d38.8796174!4d-6.9737943!16s%2Fg%2F1tj4crcp!19sChIJMWPoRDfkFg0RFApaCKPjaG8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_129_34924901002", "negocio": "Cafetería Stadium", "ciudad": "Badajoz", "sector": "Cafeterias", "busqueda": "cafeterias Badajoz", "valoracion": "4,6", "telefono": "34924901002", "esWa": false, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+Stadium/data=!4m7!3m6!1s0xd16e4320fd49211:0x120dd450d29e1537!8m2!3d38.8744018!4d-6.9684015!16s%2Fg%2F11cns5cntc!19sChIJEZLUDzLkFg0RNxWe0lDUDRI?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_130_34924247484", "negocio": "Carpintería Carlos Fernández", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "4,2", "telefono": "34924247484", "esWa": false, "maps": "https://www.google.com/maps/place/Carpinter%C3%ADa+Carlos+Fern%C3%A1ndez/data=!4m7!3m6!1s0xd16e6a3fe1c1bcf:0x4c423e456f4afc5b!8m2!3d38.8568442!4d-6.9903979!16s%2Fg%2F11xj3_032!19sChIJzxsc_qPmFg0RW_xKb0U-Qkw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_131_34924267721", "negocio": "Talleres Metálicos Juanma", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "1,0", "telefono": "34924267721", "esWa": false, "maps": "https://www.google.com/maps/place/Talleres+Met%C3%A1licos+Juanma/data=!4m7!3m6!1s0xd16e68257b9b08b:0x533a70998904a6e2!8m2!3d38.861097!4d-6.9718217!16s%2Fg%2F11btm9xgqz!19sChIJi7C5V4LmFg0R4qYEiZlwOlM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_132_34924268811", "negocio": "Axis C.b.", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "", "telefono": "34924268811", "esWa": false, "maps": "https://www.google.com/maps/place/Axis+C.b./data=!4m7!3m6!1s0xd16e42829cb4b5d:0xaab62f377a01c246!8m2!3d38.8761459!4d-6.9677015!16s%2Fg%2F1thq1zn9!19sChIJXUvLKSjkFg0RRsIBejcvtqo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_133_34924254159", "negocio": "Carpintería Guerra Galán", "ciudad": "Badajoz", "sector": "Carpinteria", "busqueda": "carpinteria Badajoz", "valoracion": "", "telefono": "34924254159", "esWa": false, "maps": "https://www.google.com/maps/place/Carpinter%C3%ADa+Guerra+Gal%C3%A1n/data=!4m7!3m6!1s0xd16e5dad4258b55:0x272d74221d524afd!8m2!3d38.8745644!4d-6.9505818!16s%2Fg%2F1tm1rq8m!19sChIJVYsl1NrlFg0R_UpSHSJ0LSc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_134_34924245955", "negocio": "CLINICA HISPANIA", "ciudad": "Badajoz", "sector": "Clinicas", "busqueda": "clinicas Badajoz", "valoracion": "5,0", "telefono": "34924245955", "esWa": false, "maps": "https://www.google.com/maps/place/CLINICA+HISPANIA/data=!4m7!3m6!1s0xd16e5e830c76d99:0xfcbe0627e3232386!8m2!3d38.8706809!4d-6.9707474!16s%2Fg%2F11zcp540q8!19sChIJmW3HMOjlFg0RhiMj4ycGvvw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_135_34924244958", "negocio": "Felix Gallardo Muslera Clínica dental, Dentistas. Badajoz", "ciudad": "Badajoz", "sector": "Clinicas", "busqueda": "clinicas Badajoz", "valoracion": "3,5", "telefono": "34924244958", "esWa": false, "maps": "https://www.google.com/maps/place/Felix+Gallardo+Muslera+Cl%C3%ADnica+dental,+Dentistas.+Badajoz/data=!4m7!3m6!1s0xd16e42ffcb35a17:0xcba2f496376f7f02!8m2!3d38.8730455!4d-6.9735577!16s%2Fg%2F1tj9vlnt!19sChIJF1qz_C_kFg0RAn9vN5b0oss?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_136_34924242425", "negocio": "Clinica Los Ángeles", "ciudad": "Badajoz", "sector": "Clinicas", "busqueda": "clinicas Badajoz", "valoracion": "1,7", "telefono": "34924242425", "esWa": false, "maps": "https://www.google.com/maps/place/Clinica+Los+%C3%81ngeles/data=!4m7!3m6!1s0xd16e500293aa017:0x802e58da380e0b80!8m2!3d38.8735915!4d-6.976156!16s%2Fg%2F11xrxtt45f!19sChIJF6A6KQDlFg0RgAsOONpYLoA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_137_34924260824", "negocio": "Clinica dental Maria Soledad Roman Prieto", "ciudad": "Badajoz", "sector": "Dentistas", "busqueda": "dentistas Badajoz", "valoracion": "4,7", "telefono": "34924260824", "esWa": false, "maps": "https://www.google.com/maps/place/Clinica+dental+Maria+Soledad+Roman+Prieto/data=!4m7!3m6!1s0xd16e421477f05b7:0x670173c2c79c1d05!8m2!3d38.86651!4d-6.9795218!16s%2Fg%2F11c2kxlndh!19sChIJtwV_RyHkFg0RBR2cx8JzAWc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_138_34924901148", "negocio": "Clínica Dental&Estética San Roque", "ciudad": "Badajoz", "sector": "Dentistas", "busqueda": "dentistas Badajoz", "valoracion": "4,6", "telefono": "34924901148", "esWa": false, "maps": "https://www.google.com/maps/place/Cl%C3%ADnica+Dental%26Est%C3%A9tica+San+Roque/data=!4m7!3m6!1s0xd16e5149abd22b3:0x4da9aa37e9bf26dc!8m2!3d38.8784583!4d-6.9541731!16s%2Fg%2F11khmvqj1c!19sChIJsyK9mhTlFg0R3Ca_6TeqqU0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_139_34924239942", "negocio": "Alfonso Jiménez Berrocal", "ciudad": "Badajoz", "sector": "Electricistas", "busqueda": "electricistas Badajoz", "valoracion": "5,0", "telefono": "34924239942", "esWa": false, "maps": "https://www.google.com/maps/place/Alfonso+Jim%C3%A9nez+Berrocal/data=!4m7!3m6!1s0xd16e42ee97bf3fd:0x1d6b0cad5325d6e8!8m2!3d38.8699032!4d-6.9709338!16s%2Fg%2F1q5bpkczd!19sChIJ_fN76S7kFg0R6NYlU60Max0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_140_34912690465", "negocio": "Sngular Badajoz", "ciudad": "Badajoz", "sector": "Empresas", "busqueda": "empresas Badajoz", "valoracion": "4,9", "telefono": "34912690465", "esWa": false, "maps": "https://www.google.com/maps/place/Sngular+Badajoz/data=!4m7!3m6!1s0xd16e475c974e68d:0xfa4dc39953780802!8m2!3d38.8863396!4d-7.0031177!16s%2Fg%2F11bxd7mt6h!19sChIJjeZ0yXXkFg0RAgh4U5nDTfo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_141_34824600006", "negocio": "Gloval Services Badajoz", "ciudad": "Badajoz", "sector": "Empresas", "busqueda": "empresas Badajoz", "valoracion": "2,6", "telefono": "34824600006", "esWa": false, "maps": "https://www.google.com/maps/place/Gloval+Services+Badajoz/data=!4m7!3m6!1s0xd16e5e98da0caa5:0xda89a46d4239ba86!8m2!3d38.8644367!4d-6.9890107!16s%2Fg%2F11fm8l7tt9!19sChIJpcqgjenlFg0Rhro5Qm2kido?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_142_34924274193", "negocio": "Contenur S.L.", "ciudad": "Badajoz", "sector": "Empresas", "busqueda": "empresas Badajoz", "valoracion": "", "telefono": "34924274193", "esWa": false, "maps": "https://www.google.com/maps/place/Contenur+S.L./data=!4m7!3m6!1s0xd16e47ada1fea87:0x3cb45467f6b83a68!8m2!3d38.8843836!4d-6.9863267!16s%2Fg%2F1hc2x6xs5!19sChIJh-of2nrkFg0RaDq49mdUtDw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_143_34924234836", "negocio": "THERCLI CENTRO CLÍNICO", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "4,9", "telefono": "34924234836", "esWa": false, "maps": "https://www.google.com/maps/place/THERCLI+CENTRO+CL%C3%8DNICO/data=!4m7!3m6!1s0xd16e5545aaaec07:0xf1b6968b3f50dc01!8m2!3d38.8759001!4d-6.9684484!16s%2Fg%2F11fjzbdnwd!19sChIJB-yqWlTlFg0RAdxQP4uWtvE?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_144_34924244430", "negocio": "Fisio Regenerist - Centro clínico de Fisioterapia y Estética", "ciudad": "Badajoz", "sector": "Fisioterapia", "busqueda": "fisioterapia Badajoz", "valoracion": "4,4", "telefono": "34924244430", "esWa": false, "maps": "https://www.google.com/maps/place/Fisio+Regenerist+-+Centro+cl%C3%ADnico+de+Fisioterapia+y+Est%C3%A9tica/data=!4m7!3m6!1s0xd16e41853cea081:0xa79d6bd7c26bc1c8!8m2!3d38.8715215!4d-6.9880894!16s%2Fg%2F11b5plk_yj!19sChIJgaDOUxjkFg0RyMFrwtdrnac?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_145_34924267542", "negocio": "Desatascos Aqualimp Badajoz", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "3,0", "telefono": "34924267542", "esWa": false, "maps": "https://www.google.com/maps/place/Desatascos+Aqualimp+Badajoz/data=!4m7!3m6!1s0xd16e42a142ac1b5:0xde67c0b5f1e35ef1!8m2!3d38.8521651!4d-6.9695087!16s%2Fg%2F11x99lh2w!19sChIJtcEqFCrkFg0R8V7j8bXAZ94?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_146_34924935474", "negocio": "fontanería sin obras badajoz", "ciudad": "Badajoz", "sector": "Fontaneros", "busqueda": "fontaneros Badajoz", "valoracion": "", "telefono": "34924935474", "esWa": false, "maps": "https://www.google.com/maps/place/fontaner%C3%ADa+sin+obras+badajoz/data=!4m7!3m6!1s0xd16e5a10cd1c61d:0x552181beb438df80!8m2!3d38.8731615!4d-6.9648227!16s%2Fg%2F11jg3g4jmr!19sChIJHcbRDKHlFg0RgN84tL6BIVU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_147_34924256932", "negocio": "Centro Deportivo Podium", "ciudad": "Badajoz", "sector": "Gimnasios", "busqueda": "gimnasios Badajoz", "valoracion": "4,5", "telefono": "34924256932", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+Deportivo+Podium/data=!4m7!3m6!1s0xd16e42c26706ee7:0x303e2e03530b9739!8m2!3d38.8700181!4d-6.9688799!16s%2Fg%2F1tdn5c3c!19sChIJ525wJizkFg0ROZcLUwMuPjA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_148_34924262023", "negocio": "Inmobiliaria Badajoz", "ciudad": "Badajoz", "sector": "Inmobiliarias", "busqueda": "inmobiliarias Badajoz", "valoracion": "3,3", "telefono": "34924262023", "esWa": false, "maps": "https://www.google.com/maps/place/Inmobiliaria+Badajoz/data=!4m7!3m6!1s0xd16e43748d856d7:0x57d77eb1b47ff067!8m2!3d38.879169!4d-6.973437!16s%2Fg%2F1tmk9rnj!19sChIJ11bYSDfkFg0RZ_B_tLF-11c?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_149_34924221993", "negocio": "Inmobiliaria Santa Marina", "ciudad": "Badajoz", "sector": "Inmobiliarias", "busqueda": "inmobiliarias Badajoz", "valoracion": "3,1", "telefono": "34924221993", "esWa": false, "maps": "https://www.google.com/maps/place/Inmobiliaria+Santa+Marina/data=!4m7!3m6!1s0xd16e43b174048c7:0xe990e9e1921758d!8m2!3d38.8740147!4d-6.976529!16s%2Fg%2F11c5hvml35!19sChIJx0hAFzvkFg0RjXUhGZ4OmQ4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_150_34924030598", "negocio": "La Pelu de Leukar by Raquel Calderón ️ ‍ ️", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "5,0", "telefono": "34924030598", "esWa": false, "maps": "https://www.google.com/maps/place/La+Pelu+de+Leukar+by+Raquel+Calder%C3%B3n+%EF%B8%8F+%E2%80%8D+%EF%B8%8F/data=!4m7!3m6!1s0xd16e4189735b21b:0x5a7255b6d3ebf9f5!8m2!3d38.8691083!4d-6.9861222!16s%2Fg%2F11g6xqybgy!19sChIJG7I1lxjkFg0R9fnr07ZVclo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_151_34924477110", "negocio": "Le Salon", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "5,0", "telefono": "34924477110", "esWa": false, "maps": "https://www.google.com/maps/place/Le+Salon/data=!4m7!3m6!1s0xd16e42fe33fdddd:0x8f99c07aaf7ebbf9!8m2!3d38.8724781!4d-6.9741204!16s%2Fg%2F11gt_q0ss5!19sChIJ3d0_4y_kFg0R-bt-r3rAmY8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_152_34924258310", "negocio": "Zona Estilistas", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,9", "telefono": "34924258310", "esWa": false, "maps": "https://www.google.com/maps/place/Zona+Estilistas/data=!4m7!3m6!1s0xd16e425956a89f9:0x65b243d4327a09d2!8m2!3d38.8695112!4d-6.9756893!16s%2Fg%2F11b6dr6xd2!19sChIJ-YlqlSXkFg0R0gl6MtRDsmU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_153_34924256722", "negocio": "Nuevo Look", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,8", "telefono": "34924256722", "esWa": false, "maps": "https://www.google.com/maps/place/Nuevo+Look/data=!4m7!3m6!1s0xd16e42fef3ed2a9:0xc9fc274962c258b8!8m2!3d38.8724755!4d-6.9738963!16s%2Fg%2F11b6dp_lvp!19sChIJqdI-7y_kFg0RuFjCYkkn_Mk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_154_34924031212", "negocio": "Oh La Là!", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,7", "telefono": "34924031212", "esWa": false, "maps": "https://www.google.com/maps/place/Oh+La+L%C3%A0!/data=!4m7!3m6!1s0xd16e42e283c190d:0x2f35a89d1d501d43!8m2!3d38.8735396!4d-6.9713121!16s%2Fg%2F11cns8hgmx!19sChIJDRk8KC7kFg0RQx1QHZ2oNS8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_155_34924259183", "negocio": "Luisa Guillén Leva", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,7", "telefono": "34924259183", "esWa": false, "maps": "https://www.google.com/maps/place/Luisa+Guill%C3%A9n+Leva/data=!4m7!3m6!1s0xd16e42dd75cd825:0x5b5d7edc9d59bb50!8m2!3d38.8707707!4d-6.9686811!16s%2Fg%2F11ysrqh_p!19sChIJJdhc1y3kFg0RULtZndx-XVs?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_156_34924391081", "negocio": "Capote Peluqueros", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "4,4", "telefono": "34924391081", "esWa": false, "maps": "https://www.google.com/maps/place/Capote+Peluqueros/data=!4m7!3m6!1s0xd16e42f162eff29:0x5163a279c9940008!8m2!3d38.8720347!4d-6.9768084!16s%2Fg%2F11b6dhy5ft!19sChIJKf8uFi_kFg0RCACUyXmiY1E?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_157_34924479210", "negocio": "Peluquería Peinarte Quality & price", "ciudad": "Badajoz", "sector": "Peluquerias", "busqueda": "peluquerias Badajoz", "valoracion": "3,8", "telefono": "34924479210", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Peinarte+Quality+%26+price/data=!4m7!3m6!1s0xd16e430bc531973:0xa91c19cef7ba50da!8m2!3d38.8759009!4d-6.9754863!16s%2Fg%2F11c75xj9qx!19sChIJcxlTvDDkFg0R2lC6984ZHKk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_158_34924232661", "negocio": "Talleres Hermanos Pérez S.C.", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,8", "telefono": "34924232661", "esWa": false, "maps": "https://www.google.com/maps/place/Talleres+Hermanos+P%C3%A9rez+S.C./data=!4m7!3m6!1s0xd16e42edd823501:0xc6cd503f01e7e77f!8m2!3d38.8696254!4d-6.9713905!16s%2Fg%2F1trvmpt6!19sChIJATWC3S7kFg0Rf-fnAT9QzcY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_159_34924260426", "negocio": "Taller Nico", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,7", "telefono": "34924260426", "esWa": false, "maps": "https://www.google.com/maps/place/Taller+Nico/data=!4m7!3m6!1s0xd16e426a5628e31:0xd17b0002bec580b9!8m2!3d38.8676714!4d-6.9790676!16s%2Fg%2F11xx4h2gt!19sChIJMY5ipSbkFg0RuYDFvgIAe9E?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_160_34924189472", "negocio": "Luis Rosado Talleres", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,7", "telefono": "34924189472", "esWa": false, "maps": "https://www.google.com/maps/place/Luis+Rosado+Talleres/data=!4m7!3m6!1s0xd16e42721c8aab9:0xfe692b8a949867c5!8m2!3d38.865159!4d-6.9786677!16s%2Fg%2F11c2pqwjdc!19sChIJuarIISfkFg0RxWeYlIoraf4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_161_34924952080", "negocio": "Euro Taller", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,6", "telefono": "34924952080", "esWa": false, "maps": "https://www.google.com/maps/place/Euro+Taller/data=!4m7!3m6!1s0xd16e42407cb265f:0xc7de3e868c0f69e1!8m2!3d38.8684656!4d-6.9798108!16s%2Fg%2F11c575yshl!19sChIJXybLByTkFg0R4WkPjIY-3sc?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_162_34924244207", "negocio": "Talleres M.J.Badajoz S.L. Chapa y Pintura", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,5", "telefono": "34924244207", "esWa": false, "maps": "https://www.google.com/maps/place/Talleres+M.J.Badajoz+S.L.+Chapa+y+Pintura/data=!4m7!3m6!1s0xd16e5d0b46f4941:0xb0296c2924adb04e!8m2!3d38.8695597!4d-6.9542132!16s%2Fg%2F11b6llvfmp!19sChIJQUlvtNDlFg0RTrCtJClsKbA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_163_34924254225", "negocio": "Talleres Arturo", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,5", "telefono": "34924254225", "esWa": false, "maps": "https://www.google.com/maps/place/Talleres+Arturo/data=!4m7!3m6!1s0xd16e5cf5e2d6b7f:0x5ef4bcecef574d3d!8m2!3d38.8783534!4d-6.9528138!16s%2Fg%2F1ty75jcy!19sChIJf2stXs_lFg0RPU1X7-y89F4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_164_34924919195", "negocio": "Talleres Jose Cubero", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,5", "telefono": "34924919195", "esWa": false, "maps": "https://www.google.com/maps/place/Talleres+Jose+Cubero/data=!4m7!3m6!1s0xd16e429f3ef710b:0x5591e52c26ddaa7f!8m2!3d38.864368!4d-6.969707!16s%2Fg%2F11_ds937d!19sChIJC3Hv8ynkFg0Rf6rdJizlkVU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_165_34924242715", "negocio": "Moto Mecanica", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,4", "telefono": "34924242715", "esWa": false, "maps": "https://www.google.com/maps/place/Moto+Mecanica/data=!4m7!3m6!1s0xd16e426751b74df:0x3a7e72ba3d2c149f!8m2!3d38.8679846!4d-6.9760598!16s%2Fg%2F11cmfxgzcw!19sChIJ33QbdSbkFg0RnxQsPbpyfjo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_166_34924242863", "negocio": "Talleres Valdepasillas, S.A.", "ciudad": "Badajoz", "sector": "Talleres mecanicos", "busqueda": "talleres mecanicos Badajoz", "valoracion": "4,2", "telefono": "34924242863", "esWa": false, "maps": "https://www.google.com/maps/place/Talleres+Valdepasillas,+S.A./data=!4m7!3m6!1s0xd16e6a1406ae6a9:0xabf4684591b3e482!8m2!3d38.8579933!4d-6.9894173!16s%2Fg%2F11bbrs0b71!19sChIJqeZqQKHmFg0RguSzkUVo9Ks?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_167_34924220965", "negocio": "Centro Comercial Abierto Menacho", "ciudad": "Badajoz", "sector": "Tiendas", "busqueda": "tiendas Badajoz", "valoracion": "4,2", "telefono": "34924220965", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+Comercial+Abierto+Menacho/data=!4m7!3m6!1s0xd16e43a89051a0f:0xd39e4514158133af!8m2!3d38.8761659!4d-6.9751712!16s%2Fg%2F11b6d83vkg!19sChIJDxoFiTrkFg0RrzOBFRRFntM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_168_34924276428", "negocio": "Clínica Veterinaria Parque Guadiana C S", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "5,0", "telefono": "34924276428", "esWa": false, "maps": "https://www.google.com/maps/place/Cl%C3%ADnica+Veterinaria+Parque+Guadiana+C+S/data=!4m7!3m6!1s0xd16e4133c731401:0x8f4601686a77b14a!8m2!3d38.8817769!4d-6.9925206!16s%2Fg%2F11b6dgdjb8!19sChIJARRzPBPkFg0RSrF3amgBRo8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_169_34924232986", "negocio": "Centro Veterinario El Hogar Del Perro", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,5", "telefono": "34924232986", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+Veterinario+El+Hogar+Del+Perro/data=!4m7!3m6!1s0xd16e5cc10681505:0xfa90c474c41420a2!8m2!3d38.8787475!4d-6.9592426!16s%2Fg%2F11c2p_v52q!19sChIJBRVoEMzlFg0RoiAUxHTEkPo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_170_34924262728", "negocio": "Peluquería Canina y felina Castelar", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,5", "telefono": "34924262728", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Canina+y+felina+Castelar/data=!4m7!3m6!1s0xd16e4398aefbe3f:0xd007a891d8c2590f!8m2!3d38.8785719!4d-6.9760517!16s%2Fg%2F11b6d6p82t!19sChIJP77vijnkFg0RD1nC2JGoB9A?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_171_34924273623", "negocio": "Novavet Yuste San Fernando", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,4", "telefono": "34924273623", "esWa": false, "maps": "https://www.google.com/maps/place/Novavet+Yuste+San+Fernando/data=!4m7!3m6!1s0xd16e44112f3fcaf:0x135e53bb2fda1676!8m2!3d38.8871898!4d-6.9817891!16s%2Fg%2F11b6dwg7hl!19sChIJr_zzEkHkFg0RdhbaL7tTXhM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_172_34924230865", "negocio": "Clínica Veterinaria Pardaleras", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,2", "telefono": "34924230865", "esWa": false, "maps": "https://www.google.com/maps/place/Cl%C3%ADnica+Veterinaria+Pardaleras/data=!4m7!3m6!1s0xd16e431e1890edd:0x718ed51d93aaff32!8m2!3d38.873766!4d-6.9702521!16s%2Fg%2F11c5zvktxy!19sChIJ3Q6J4THkFg0RMv-qkx3VjnE?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_173_34924035428", "negocio": "Novavet Clínica Veterinaria", "ciudad": "Badajoz", "sector": "Veterinarios", "busqueda": "veterinarios Badajoz", "valoracion": "4,0", "telefono": "34924035428", "esWa": false, "maps": "https://www.google.com/maps/place/Novavet+Cl%C3%ADnica+Veterinaria/data=!4m7!3m6!1s0xd16e4230fe0c481:0x8c7794bfb3ef4a45!8m2!3d38.8710143!4d-6.9818839!16s%2Fg%2F11g8p18n3k!19sChIJgcTgDyPkFg0RRUrvs7-Ud4w?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_174_34924936049", "negocio": "Cafetería La Duquesita", "ciudad": "Merida", "sector": "Cafeterias", "busqueda": "cafeterias Merida", "valoracion": "4,4", "telefono": "34924936049", "esWa": false, "maps": "https://www.google.com/maps/place/Cafeter%C3%ADa+La+Duquesita/data=!4m7!3m6!1s0xd142748df006bf9:0xd0dd607bee43ca4e!8m2!3d38.9117435!4d-6.3343467!16s%2Fg%2F11m_k2vdjq!19sChIJ-WsA30gnFA0RTspD7ntg3dA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_175_34924093303", "negocio": "Carmen Roncero centro de belleza y uñas", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,9", "telefono": "34924093303", "esWa": false, "maps": "https://www.google.com/maps/place/Carmen+Roncero+centro+de+belleza+y+u%C3%B1as/data=!4m7!3m6!1s0xd1426b76325935f:0xf488124501f00304!8m2!3d38.9093956!4d-6.340533!16s%2Fg%2F11gbkvq5pr!19sChIJX5MlY7cmFA0RBAPwAUUSiPQ?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_176_34824914465", "negocio": "EMPIRE belleza", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,9", "telefono": "34824914465", "esWa": false, "maps": "https://www.google.com/maps/place/EMPIRE+belleza/data=!4m7!3m6!1s0xd14271fd111f859:0xced4d4a77d2911e0!8m2!3d38.9187791!4d-6.3478482!16s%2Fg%2F11h1_7zxn2!19sChIJWfgR0R8nFA0R4BEpfafU1M4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_177_34924310969", "negocio": "Centro de Estética Fernanda Hidalgo", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,8", "telefono": "34924310969", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+de+Est%C3%A9tica+Fernanda+Hidalgo/data=!4m7!3m6!1s0xd1426b0d63ca7f5:0x6c5a078f197d76e1!8m2!3d38.9093617!4d-6.3390314!16s%2Fg%2F11b74txy8q!19sChIJ9ac81rAmFA0R4XZ9GY8HWmw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_178_34924330362", "negocio": "Centro de Belleza Bohórquez", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,5", "telefono": "34924330362", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+de+Belleza+Boh%C3%B3rquez/data=!4m7!3m6!1s0xd1426992136e8ef:0x3a8ad879fa3ae52c!8m2!3d38.9234739!4d-6.3288874!16s%2Fg%2F11c6048vhf!19sChIJ7-g2IZkmFA0RLOU6-nnYijo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_179_34924302714", "negocio": "Centro Estética Esperanza", "ciudad": "Merida", "sector": "Centros de estetica", "busqueda": "centros de estetica Merida", "valoracion": "4,2", "telefono": "34924302714", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+Est%C3%A9tica+Esperanza/data=!4m7!3m6!1s0xd1426c080bfd6c7:0x908368513acbe72d!8m2!3d38.9170981!4d-6.3441106!16s%2Fg%2F11b6qkn_c1!19sChIJx9a_gMAmFA0RLefLOlFog5A?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_180_34924485520", "negocio": "Centro de Empresas Mérida", "ciudad": "Merida", "sector": "Empresas", "busqueda": "empresas Merida", "valoracion": "4,9", "telefono": "34924485520", "esWa": false, "maps": "https://www.google.com/maps/place/Centro+de+Empresas+M%C3%A9rida/data=!4m7!3m6!1s0xd142776391a777b:0xe3d18c06910ef2b0!8m2!3d38.9254168!4d-6.3405765!16s%2Fg%2F11v5g2z6nf!19sChIJe3caOXYnFA0RsPIOkQaM0eM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_181_34924281736", "negocio": "Mercoguadiana, Mérida, Fábrica Grits Maíz", "ciudad": "Merida", "sector": "Empresas", "busqueda": "empresas Merida", "valoracion": "4,4", "telefono": "34924281736", "esWa": false, "maps": "https://www.google.com/maps/place/Mercoguadiana,+M%C3%A9rida,+F%C3%A1brica+Grits+Ma%C3%ADz/data=!4m7!3m6!1s0xd14271495e5f357:0xd8bea70a0cef273c!8m2!3d38.9217235!4d-6.3847795!16s%2Fg%2F11gc5ftp77!19sChIJV_PllRQnFA0RPCfvDAqnvtg?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_182_34924372250", "negocio": "NARVAL Logística Frigorífica MÉRIDA", "ciudad": "Merida", "sector": "Empresas", "busqueda": "empresas Merida", "valoracion": "4,3", "telefono": "34924372250", "esWa": false, "maps": "https://www.google.com/maps/place/NARVAL+Log%C3%ADstica+Frigor%C3%ADfica+M%C3%89RIDA/data=!4m7!3m6!1s0xd1427150cd5ff01:0x839c2328de7800a1!8m2!3d38.9192314!4d-6.3844723!16s%2Fg%2F11b6zwlz4s!19sChIJAf_VDBUnFA0RoQB43igjnIM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_183_34924378318", "negocio": "ENVIÀLIA Mérida", "ciudad": "Merida", "sector": "Empresas", "busqueda": "empresas Merida", "valoracion": "2,0", "telefono": "34924378318", "esWa": false, "maps": "https://www.google.com/maps/place/ENVI%C3%80LIA+M%C3%A9rida/data=!4m7!3m6!1s0xd1427142fa88fb9:0x868a016be78762b9!8m2!3d38.9208389!4d-6.3816346!16s%2Fg%2F11c5sfpj77!19sChIJuY-oLxQnFA0RuWKH52sBioY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_184_34924049307", "negocio": "Area Fitness Gimnasio Femenino", "ciudad": "Merida", "sector": "Gimnasios", "busqueda": "gimnasios Merida", "valoracion": "4,6", "telefono": "34924049307", "esWa": false, "maps": "https://www.google.com/maps/place/Area+Fitness+Gimnasio+Femenino/data=!4m7!3m6!1s0xd1426c113d68ff1:0x20a24ee581fb312f!8m2!3d38.9160296!4d-6.3477914!16s%2Fg%2F1pp2vg_2l!19sChIJ8Y_WE8EmFA0RLzH7geVOoiA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_185_34924312850", "negocio": "Casablanca Peluqueros", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "5,0", "telefono": "34924312850", "esWa": false, "maps": "https://www.google.com/maps/place/Casablanca+Peluqueros/data=!4m7!3m6!1s0xd142695819eb269:0x5b1a4a8a9dc2632c!8m2!3d38.9201121!4d-6.341015!16s%2Fg%2F11btlsqw2_!19sChIJabKegZUmFA0RLGPCnYpKGls?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_186_34924314962", "negocio": "Peluquería los Migueles", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,9", "telefono": "34924314962", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+los+Migueles/data=!4m7!3m6!1s0xd1426bac3520a5b:0xed4c1c0b31f413dc!8m2!3d38.9117846!4d-6.333206!16s%2Fg%2F12qh3ywbd!19sChIJWwpSw7omFA0R3BP0MQscTO0?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_187_34924313987", "negocio": "Salón GÉMINIS, Peluquería & Estética", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,9", "telefono": "34924313987", "esWa": false, "maps": "https://www.google.com/maps/place/Sal%C3%B3n+G%C3%89MINIS,+Peluquer%C3%ADa+%26+Est%C3%A9tica/data=!4m7!3m6!1s0xd14269793c5df8d:0xaa7b559ade051ece!8m2!3d38.9211!4d-6.33421!16s%2Fg%2F11btlv6l7l!19sChIJjd_Fk5cmFA0Rzh4F3ppVe6o?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_188_34924626066", "negocio": "Juanmi", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,9", "telefono": "34924626066", "esWa": false, "maps": "https://www.google.com/maps/place/Juanmi/data=!4m7!3m6!1s0xd1426ef7343021d:0x59733c36c997f9c0!8m2!3d38.92597!4d-6.35056!16s%2Fg%2F12qf61pc3!19sChIJHQJDc-8mFA0RwPmXyTY8c1k?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_189_34924049173", "negocio": "Peluquería Melaris. Belleza y Relajación", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,9", "telefono": "34924049173", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Melaris.+Belleza+y+Relajaci%C3%B3n/data=!4m7!3m6!1s0xd1426be3acb347d:0x6ee323baf8d65a3c!8m2!3d38.9191816!4d-6.3404034!16s%2Fg%2F11b7qtp944!19sChIJfTTLOr4mFA0RPFrW-Loj424?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_190_34924982179", "negocio": "Xāch Tu Secreto", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,8", "telefono": "34924982179", "esWa": false, "maps": "https://www.google.com/maps/place/X%C4%81ch+Tu+Secreto/data=!4m7!3m6!1s0xd1426937901191d:0x4568a37b7ce05735!8m2!3d38.9256069!4d-6.3414257!16s%2Fg%2F11gfkkw63p!19sChIJHRkBeZMmFA0RNVfgfHujaEU?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_191_34924304930", "negocio": "Milagros Lozano Sánchez", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,8", "telefono": "34924304930", "esWa": false, "maps": "https://www.google.com/maps/place/Milagros+Lozano+S%C3%A1nchez/data=!4m7!3m6!1s0xd1426bb4ea72e97:0x9a18ecde695f2380!8m2!3d38.9127812!4d-6.3343035!16s%2Fg%2F1tl_mzrv!19sChIJly6nTrsmFA0RgCNfad7sGJo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_192_34924302367", "negocio": "R S Peluqueros", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,8", "telefono": "34924302367", "esWa": false, "maps": "https://www.google.com/maps/place/R+S+Peluqueros/data=!4m7!3m6!1s0xd1426934482297b:0x363978ae7f68c5ed!8m2!3d38.9247565!4d-6.339263!16s%2Fg%2F11b6d2qd13!19sChIJeymCRJMmFA0R7cVof654OTY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_193_34924373608", "negocio": "Peluquería Alvarez", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,8", "telefono": "34924373608", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Alvarez/data=!4m7!3m6!1s0xd1426decb59d5e5:0x5f926fb9d84ea341!8m2!3d38.9126329!4d-6.3612274!16s%2Fg%2F11b6dql65l!19sChIJ5dVZy94mFA0RQaNO2Llvkl8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_194_34924045773", "negocio": "Peluqueria Secretos del Agua BG- Belén Gordillo ,Cultura de Belleza Saludable secretosdelagua#", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,6", "telefono": "34924045773", "esWa": false, "maps": "https://www.google.com/maps/place/Peluqueria+Secretos+del+Agua+BG-+Bel%C3%A9n+Gordillo+,Cultura+de+Belleza+Saludable+secretosdelagua%23/data=!4m7!3m6!1s0xd1426a4fb499e37:0x432a173da5f9043a!8m2!3d38.9130272!4d-6.3311559!16s%2Fg%2F11bx7v1st1!19sChIJN55J-6QmFA0ROgT5pT0XKkM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_195_34924314945", "negocio": "Peluquería Mily Méndez", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,6", "telefono": "34924314945", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Mily+M%C3%A9ndez/data=!4m7!3m6!1s0xd1426b9d1860871:0x2359b1a0afb31cf9!8m2!3d38.9101061!4d-6.3408494!16s%2Fg%2F11cn5qgpqm!19sChIJcQiG0bkmFA0R-Ryzr6CxWSM?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_196_34924330468", "negocio": "Peluquería Cuca Bautista", "ciudad": "Merida", "sector": "Peluquerias", "busqueda": "peluquerias Merida", "valoracion": "4,6", "telefono": "34924330468", "esWa": false, "maps": "https://www.google.com/maps/place/Peluquer%C3%ADa+Cuca+Bautista/data=!4m7!3m6!1s0xd1426bf7d4755df:0x3a82ac9f8e9389ae!8m2!3d38.9165993!4d-6.3437958!16s%2Fg%2F11zq3ysxp!19sChIJ31VHfb8mFA0RromTjp-sgjo?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_197_34924338216", "negocio": "Malcriao Restaurante | Mérida", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,7", "telefono": "34924338216", "esWa": false, "maps": "https://www.google.com/maps/place/Malcriao+Restaurante+%7C+M%C3%A9rida/data=!4m7!3m6!1s0xd14278bbfbc134b:0x500a717d3badebda!8m2!3d38.9163764!4d-6.3456795!16s%2Fg%2F11vsnvqs93!19sChIJSxO8v4snFA0R2uutO31xClA?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_198_34924111793", "negocio": "Restaurante El Puchero de la Nieta", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,6", "telefono": "34924111793", "esWa": false, "maps": "https://www.google.com/maps/place/Restaurante+El+Puchero+de+la+Nieta/data=!4m7!3m6!1s0xd1426bfa47ecf89:0x3f2d2da68e358e10!8m2!3d38.9177418!4d-6.3422037!16s%2Fg%2F11f39kq7vk!19sChIJic9-pL8mFA0REI41jqYtLT8?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_199_34924963181", "negocio": "RESTAURANTE VAOVA GASTRO", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,5", "telefono": "34924963181", "esWa": false, "maps": "https://www.google.com/maps/place/RESTAURANTE+VAOVA+GASTRO/data=!4m7!3m6!1s0xd14276d2b978dc5:0x39a57f77c7d6033f!8m2!3d38.9129143!4d-6.3346308!16s%2Fg%2F11j8rkjd6z!19sChIJxY2XK20nFA0RPwPWx3d_pTk?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_200_34924522733", "negocio": "Restaurante Rainha do Mar, Restaurante y Marisquería", "ciudad": "Merida", "sector": "Restaurantes", "busqueda": "restaurantes Merida", "valoracion": "4,3", "telefono": "34924522733", "esWa": false, "maps": "https://www.google.com/maps/place/Restaurante+Rainha+do+Mar,+Restaurante+y+Marisquer%C3%ADa/data=!4m7!3m6!1s0xd1427963e1d3109:0x6cd3a05c7250915e!8m2!3d38.9160231!4d-6.3303217!16s%2Fg%2F11r4lvj85l!19sChIJCTEdPpYnFA0RXpFQclyg02w?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_201_34924313105", "negocio": "Montosa Confecciones Merida", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "4,8", "telefono": "34924313105", "esWa": false, "maps": "https://www.google.com/maps/place/Montosa+Confecciones+Merida/data=!4m7!3m6!1s0xd1426c070559d3d:0x6c22d943d4dd787!8m2!3d38.9178712!4d-6.3447094!16s%2Fg%2F11btm5nfwj!19sChIJPZ1VcMAmFA0Rh9dNPZQtwgY?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_202_34924311157", "negocio": "Tienda De Souvenirs Y Recuerdos En Mérida La Esparteria 1937", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "4,6", "telefono": "34924311157", "esWa": false, "maps": "https://www.google.com/maps/place/Tienda+De+Souvenirs+Y+Recuerdos+En+M%C3%A9rida+La+Esparteria+1937/data=!4m7!3m6!1s0xd1426c13ef8461b:0x9e5603e61d500755!8m2!3d38.9155037!4d-6.3476726!16s%2Fg%2F1vr3fd_8!19sChIJG0b4PsEmFA0RVQdQHeYDVp4?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_203_34924019538", "negocio": "Azabache Moda Mujer Mérida", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "4,4", "telefono": "34924019538", "esWa": false, "maps": "https://www.google.com/maps/place/Azabache+Moda+Mujer+M%C3%A9rida/data=!4m7!3m6!1s0xd142779bef382b9:0xdef747468113b65d!8m2!3d38.9178549!4d-6.343777!16s%2Fg%2F11hy9hpz86!19sChIJuYLzvnknFA0RXbYTgUZH994?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_204_34924319193", "negocio": "Multitienda Merida 24h", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "4,3", "telefono": "34924319193", "esWa": false, "maps": "https://www.google.com/maps/place/Multitienda+Merida+24h/data=!4m7!3m6!1s0xd14270dfb77d9cd:0x4c3064c3a776068e!8m2!3d38.9114019!4d-6.3381362!16s%2Fg%2F11fq93kc4g!19sChIJzdl3-w0nFA0RjgZ2p8NkMEw?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}, {"id": "lead_205_34924904687", "negocio": "Mithra", "ciudad": "Merida", "sector": "Tiendas", "busqueda": "tiendas Merida", "valoracion": "3,3", "telefono": "34924904687", "esWa": false, "maps": "https://www.google.com/maps/place/Mithra/data=!4m7!3m6!1s0xd1426be562ef669:0xd9aff585a6cc7d46!8m2!3d38.9173462!4d-6.3407043!16s%2Fg%2F1pp2x8s69!19sChIJafYuVr4mFA0RRn3MpoX1r9k?authuser=0&hl=es&g_ep=EgoyMDI2MTEzMC4wIJJjKgBIAVAD&rclk=1"}];
+    lucide.createIcons();
 
-    // Detecta automáticamente la URL de tu portafolio (index.html en la misma carpeta de GitHub Pages)
-    const AUTO_PORTFOLIO_URL = window.location.protocol.startsWith("http")
-      ? new URL("./", window.location.href).href
-      : "https://tu-usuario.github.io/tu-repositorio/";
+    // =========================================================================
+    // DATOS DE SAMUEL (BRARUU)
+    // =========================================================================
+    const OWNER_EMAIL = 'bbraruu@gmail.com';
+    const MI_WHATSAPP = '34640581290';
+    const PIN_ACCESO = '1234';
 
-    const DEFAULT_MSG = "Hola, buenas. Soy Samuel, vi la ficha de {negocio} en Google Maps ({ciudad}) y tenéis muy buenas reseñas, pero noté que aún no tenéis página web propia. Me dedico al diseño de páginas web modernas para negocios locales (desde 30 €) y aquí podéis ver mi portafolio con ejemplos reales y contacto directo: {link}";
+    // Scroll Progress + Reveal
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) document.getElementById('scrollProgress').style.width = ((window.scrollY / h) * 100) + '%';
+    });
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    let tabActual = "pendientes";
-    let contactados = JSON.parse(localStorage.getItem("braruu_crm_done") || "{}");
-
-    const savedLink = localStorage.getItem("braruu_crm_v2_link");
-    document.getElementById("linkDemo").value = (savedLink && !savedLink.includes("tu-usuario.github.io"))
-      ? savedLink
-      : AUTO_PORTFOLIO_URL;
-
-    document.getElementById("tplMensaje").value = localStorage.getItem("braruu_crm_v2_msg") || DEFAULT_MSG;
-
-    function guardarConfig() {
-      localStorage.setItem("braruu_crm_v2_link", document.getElementById("linkDemo").value.trim());
-      localStorage.setItem("braruu_crm_v2_msg", document.getElementById("tplMensaje").value);
+    // Menú Móvil
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      const hidden = m.classList.toggle('hidden');
+      document.getElementById('mOpen').classList.toggle('hidden', !hidden);
+      document.getElementById('mClose').classList.toggle('hidden', hidden);
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('mOpen').classList.remove('hidden');
+      document.getElementById('mClose').classList.add('hidden');
     }
 
-    // Poblar selectores de Ciudad y Sector
-    const ciudades = [...new Set(LEADS.map(l => l.ciudad))].sort();
-    const sectores = [...new Set(LEADS.map(l => l.sector))].sort();
-    document.getElementById("filtroCiudad").innerHTML = '<option value="all">Todas las ciudades (' + ciudades.length + ')</option>' +
-      ciudades.map(c => `<option value="${c}">${c}</option>`).join("");
-    document.getElementById("filtroSector").innerHTML = '<option value="all">Todos los sectores (' + sectores.length + ')</option>' +
-      sectores.map(s => `<option value="${s}">${s}</option>`).join("");
+    function toggleTerminalBox(forceOpen) {
+      const box = document.getElementById('botTerminalBox');
+      if (typeof forceOpen === 'boolean') {
+        if (forceOpen) box.classList.remove('hidden');
+        else box.classList.add('hidden');
+      } else {
+        box.classList.toggle('hidden');
+      }
+    }
 
-    function setTab(t, btn) {
-      tabActual = t;
-      document.querySelectorAll(".t-btn").forEach(b => b.className = "t-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl transition");
-      btn.className = "t-btn bg-emerald-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl transition";
+    // =========================================================================
+    // 1. BOT 3D GRANDE CON PANTALLA "Braruu" EN EL PECHO (THREE.JS)
+    // =========================================================================
+    let botBoost = 0;
+    let botColorIndex = 0;
+    let botDynamicRefs = null;
+
+    function spinStudioBot() {
+      botBoost = 1.0;
+    }
+
+    function crearTexturaPantallaBraruu(bordeHex = '#ec4899', textoHex = '#38bdf8') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 176;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo oscuro pantalla
+      ctx.fillStyle = '#070b16';
+      ctx.fillRect(0, 0, 256, 176);
+
+      // Marco neón redondeado
+      ctx.strokeStyle = bordeHex;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(12, 12, 232, 152);
+
+      // Pequeño punto superior
+      ctx.fillStyle = bordeHex;
+      ctx.beginPath();
+      ctx.arc(128, 34, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Texto "Braruu" brillante
+      ctx.fillStyle = textoHex;
+      ctx.font = 'bold 52px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = textoHex;
+      ctx.shadowBlur = 14;
+      ctx.fillText('Braruu', 128, 98);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function cycleBotNeon() {
+      if (!botDynamicRefs) return;
+      const themes = [
+        { main: 0x38bdf8, accent: 0x25d366, screenBorder: '#ec4899', screenText: '#38bdf8' },
+        { main: 0x25d366, accent: 0x38bdf8, screenBorder: '#25d366', screenText: '#ffffff' },
+        { main: 0xa855f7, accent: 0x38bdf8, screenBorder: '#38bdf8', screenText: '#e879f9' },
+        { main: 0xf97316, accent: 0xfbbf24, screenBorder: '#f97316', screenText: '#fde047' }
+      ];
+      botColorIndex = (botColorIndex + 1) % themes.length;
+      const t = themes[botColorIndex];
+      botDynamicRefs.mainGlow.color.setHex(t.main);
+      botDynamicRefs.accentGlow.color.setHex(t.accent);
+      botDynamicRefs.pointA.color.setHex(t.main);
+      botDynamicRefs.pointB.color.setHex(t.accent);
+      botDynamicRefs.screenMat.map = crearTexturaPantallaBraruu(t.screenBorder, t.screenText);
+      botDynamicRefs.screenMat.needsUpdate = true;
+      spinStudioBot();
+    }
+
+    (function initStudio3DBot() {
+      const box = document.getElementById('bot3dBox');
+      if (typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0.08, 4.9);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+      box.appendChild(renderer.domElement);
+
+      function resize() {
+        const w = box.clientWidth || 160;
+        const h = box.clientHeight || 168;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(4, 6, 5);
+      scene.add(key);
+
+      const pointA = new THREE.PointLight(0x38bdf8, 2.3, 12);
+      pointA.position.set(-3, 1, 3);
+      scene.add(pointA);
+
+      const pointB = new THREE.PointLight(0x25d366, 1.8, 10);
+      pointB.position.set(3, -2, 2);
+      scene.add(pointB);
+
+      const darkArmorMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.18, metalness: 0.72 });
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.65 });
+      const visorMat = new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.05, metalness: 0.95 });
+      const mainGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const accentGlow = new THREE.MeshBasicMaterial({ color: 0x25d366 });
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // CABEZA + ANTENA + VISOR SONRIENTE
+      const head = new THREE.Group();
+      head.position.y = 0.56;
+      root.add(head);
+
+      const skull = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.92, 0.96), darkArmorMat);
+      head.add(skull);
+
+      // Borde neón frontal de la cabeza
+      const headFrame = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.96, 0.12), mainGlow);
+      headFrame.position.set(0, 0, 0.43);
+      head.add(headFrame);
+
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.78, 0.14), visorMat);
+      visor.position.set(0, 0, 0.45);
+      head.add(visor);
+
+      // Ojos luminosos + sonrisa
+      const eyeGeo = new THREE.SphereGeometry(0.105, 18, 18);
+      const lEye = new THREE.Mesh(eyeGeo, accentGlow);
+      lEye.scale.set(1.25, 0.75, 0.4);
+      lEye.position.set(-0.25, 0.08, 0.53);
+      head.add(lEye);
+
+      const rEye = new THREE.Mesh(eyeGeo, accentGlow);
+      rEye.scale.set(1.25, 0.75, 0.4);
+      rEye.position.set(0.25, 0.08, 0.53);
+      head.add(rEye);
+
+      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.028, 12, 24, Math.PI), accentGlow);
+      smile.rotation.z = Math.PI;
+      smile.position.set(0, -0.1, 0.53);
+      head.add(smile);
+
+      // Auriculares laterales
+      const earGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.14, 22);
+      const lEar = new THREE.Mesh(earGeo, silverMat);
+      lEar.rotation.z = Math.PI / 2;
+      lEar.position.set(-0.7, 0, 0);
+      head.add(lEar);
+
+      const rEar = new THREE.Mesh(earGeo, silverMat);
+      rEar.rotation.z = Math.PI / 2;
+      rEar.position.set(0.7, 0, 0);
+      head.add(rEar);
+
+      // Antena superior con esfera brillante
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.34, 12), accentGlow);
+      ant.position.set(0, 0.62, 0);
+      head.add(ant);
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), accentGlow);
+      orb.position.set(0, 0.84, 0);
+      head.add(orb);
+
+      // TORSO CON PANTALLA "Braruu" + PATITAS FLOTANTES
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.y = -0.52;
+      root.add(torsoGroup);
+
+      const torsoBox = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.84, 0.76), darkArmorMat);
+      torsoGroup.add(torsoBox);
+
+      const screenMat = new THREE.MeshBasicMaterial({
+        map: crearTexturaPantallaBraruu('#ec4899', '#38bdf8')
+      });
+      const chestScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 0.68), screenMat);
+      chestScreen.position.set(0, 0, 0.39);
+      torsoGroup.add(chestScreen);
+
+      // Propulsores inferiores estilo patitas flotantes
+      const footGeo = new THREE.CylinderGeometry(0.13, 0.11, 0.22, 16);
+      const lFoot = new THREE.Mesh(footGeo, accentGlow);
+      lFoot.position.set(-0.26, -0.55, 0);
+      torsoGroup.add(lFoot);
+
+      const rFoot = new THREE.Mesh(footGeo, accentGlow);
+      rFoot.position.set(0.26, -0.55, 0);
+      torsoGroup.add(rFoot);
+
+      // Anillo Orbital
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.025, 16, 64), mainGlow);
+      ringA.rotation.x = Math.PI / 2.35;
+      ringA.position.y = -0.15;
+      root.add(ringA);
+
+      botDynamicRefs = { mainGlow, accentGlow, pointA, pointB, screenMat };
+
+      let tx = 0, ty = 0, hasMouse = false;
+      window.addEventListener('mousemove', (e) => {
+        hasMouse = true;
+        tx = ((e.clientX / window.innerWidth) * 2 - 1) * 0.5;
+        ty = -((e.clientY / window.innerHeight) * 2 - 1) * 0.3;
+      });
+
+      let clk = 0, blink = 0;
+      function loop() {
+        requestAnimationFrame(loop);
+        clk += 0.03;
+        blink += 0.016;
+
+        root.position.y = Math.sin(clk * 1.5) * 0.12;
+        ringA.rotation.z = clk * 0.75;
+        orb.scale.setScalar(0.9 + Math.sin(clk * 5) * 0.16);
+
+        if (botBoost > 0.01) {
+          root.rotation.y += botBoost * 0.36;
+          botBoost *= 0.92;
+        } else {
+          const lx = hasMouse ? tx : Math.sin(clk * 0.55) * 0.32;
+          const ly = hasMouse ? ty : Math.cos(clk * 0.42) * 0.12;
+          head.rotation.y += (lx - head.rotation.y) * 0.08;
+          head.rotation.x += (-ly - head.rotation.x) * 0.08;
+          root.rotation.y += (head.rotation.y * 0.25 - root.rotation.y) * 0.08;
+        }
+
+        if (blink > 3.5) {
+          const p = (blink - 3.5) * 15;
+          const sy = p < Math.PI ? Math.max(0.1, Math.cos(p) * 0.75) : 0.75;
+          lEye.scale.y = sy;
+          rEye.scale.y = sy;
+          if (p >= Math.PI * 2) { lEye.scale.y = 0.75; rEye.scale.y = 0.75; blink = 0; }
+        }
+
+        renderer.render(scene, camera);
+      }
+      loop();
+    })();
+
+    // =========================================================================
+    // 2. COTIZADOR DE PRESUPUESTO WEB (30 €, 50 €, 75 €) + WHATSAPP
+    // =========================================================================
+    let webTier = { name: 'Starter Landing (1 Página)', base: 30 };
+
+    function setWebTier(name, base, btn) {
+      webTier = { name, base };
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        b.className = 'tier-btn p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-left transition';
+      });
+      btn.className = 'tier-btn p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition';
+      calcWebQuote();
+    }
+
+    function calcWebQuote() {
+      let total = webTier.base;
+      if (document.getElementById('extBot3d').checked) total += 10;
+      if (document.getElementById('extFast').checked) total += 10;
+      document.getElementById('qTierName').textContent = webTier.name;
+      document.getElementById('qTotalPrice').textContent = total + ' €';
+    }
+    calcWebQuote();
+
+    function enviarQuotePorWhatsApp() {
+      const price = document.getElementById('qTotalPrice').textContent;
+      const b3d = document.getElementById('extBot3d').checked ? 'Sí (+10 €)' : 'No';
+      const fast = document.getElementById('extFast').checked ? 'Entrega 48h (+10 €)' : 'Estándar';
+      const msg = `¡Hola Samuel (braruu)! 👋 He configurado este presupuesto en tu portafolio:\n\n• Pack: ${webTier.name}\n• Elemento 3D: ${b3d}\n• Plazo: ${fast}\n• Presupuesto Total: ${price}\n\n¿Hablamos para empezarlo?`;
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function pedirWebSimilar(modelo) {
+      const msg = `¡Hola Samuel (braruu)! 👋 Vi tu demo de "${modelo}" en tu portafolio y me gustaría una web parecida para mi negocio. ¿Me das más info?`;
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 3. ZONA WHATSAPP (+34 640 581 290) Y CONTACTO DIRECTO
+    // =========================================================================
+    let waTopicText = 'Quiero una página web moderna para mi negocio (desde 30 €)';
+
+    function setWaTopic(txt, btn) {
+      waTopicText = txt;
+      document.querySelectorAll('.wa-topic-btn').forEach(b => {
+        b.className = 'wa-topic-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 font-bold text-left';
+      });
+      btn.className = 'wa-topic-btn p-3 rounded-xl border border-[#25D366] bg-[#25D366]/15 text-white font-bold text-left';
+      refreshWaCard();
+    }
+
+    function refreshWaCard() {
+      const n = document.getElementById('waClientName').value.trim();
+      const saludo = n ? `¡Hola Samuel (braruu)! Soy ${n}.` : '¡Hola Samuel (braruu)!';
+      document.getElementById('waPreviewBox').textContent = `${saludo} ${waTopicText}. ¿Me cuentas cómo empezamos?`;
+    }
+    refreshWaCard();
+
+    function openMainWhatsApp() {
+      const txt = document.getElementById('waPreviewBox').textContent;
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function copiarMiCorreo() {
+      navigator.clipboard.writeText(OWNER_EMAIL);
+      const b = document.getElementById('btnCopyMail');
+      b.textContent = 'Copiado ✓';
+      setTimeout(() => b.textContent = 'Copiar', 2000);
+    }
+
+    document.getElementById('portfolioMailForm').addEventListener('submit', () => {
+      const st = document.getElementById('pMailStatus');
+      st.classList.remove('hidden');
+      st.textContent = `✓ Enviando a ${OWNER_EMAIL}... (Recuerda activar FormSubmit en el primer envío).`;
+    });
+
+    function abrirGmailPortfolio() {
+      const n = document.getElementById('pMailName').value || 'Cliente';
+      const em = document.getElementById('pMailFrom').value || '';
+      const msg = document.getElementById('pMailBody').value || 'Hola Samuel, me interesa una web.';
+      const body = `Nombre: ${n}\nEmail: ${em}\n\n${msg}`;
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${OWNER_EMAIL}&su=${encodeURIComponent('Proyecto Web - ' + n)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 4. PANEL PRIVADO DEL BOT (CSV -> TARJETAS -> 1-CLIC WHATSAPP)
+    // =========================================================================
+    const DEFAULT_PORT_URL = window.location.href.split('#')[0].split('?')[0];
+    const DEFAULT_BOT_MSG = 'Hola, buenas. Soy Samuel, vi la ficha de {negocio} en Google Maps y tenéis muy buenas reseñas, pero noté que aún no tenéis página web propia. Me dedico al diseño web para negocios locales y tengo ejemplos visuales de cómo quedaría vuestra web para captar más clientes: {link}';
+
+    let leads = [];
+    let filtro = 'pendientes';
+    let contactados = JSON.parse(localStorage.getItem('braruu_contactados') || '{}');
+
+    document.getElementById('demoLinkInput').value = localStorage.getItem('braruu_link') || DEFAULT_PORT_URL;
+    document.getElementById('plantillaMsg').value = localStorage.getItem('braruu_msg') || DEFAULT_BOT_MSG;
+
+    function guardarPlantilla() {
+      localStorage.setItem('braruu_link', document.getElementById('demoLinkInput').value.trim());
+      localStorage.setItem('braruu_msg', document.getElementById('plantillaMsg').value);
       render();
     }
 
-    function marcarDone(id) {
-      if (contactados[id]) delete contactados[id];
-      else contactados[id] = new Date().toLocaleDateString("es-ES");
-      localStorage.setItem("braruu_crm_done", JSON.stringify(contactados));
+    function cambiarVista(vista) {
+      const esPort = vista === 'portfolio';
+      document.getElementById('vistaPortfolio').classList.toggle('hidden', !esPort);
+      document.getElementById('vistaBot').classList.toggle('hidden', esPort);
+      document.getElementById('desktopNavLinks').classList.toggle('lg:hidden', !esPort);
+
+      document.getElementById('tabPortfolio').className = esPort
+        ? 'px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 transition shadow'
+        : 'px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 transition';
+
+      document.getElementById('tabBot').className = !esPort
+        ? 'px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 flex items-center gap-1.5 transition shadow'
+        : 'px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirPanelBot() {
+      if (sessionStorage.getItem('braruu_auth') === '1') {
+        cambiarVista('bot');
+        if (!leads.length) cargarCSVAutomatico();
+        return;
+      }
+      const p = prompt('PIN del Panel Privado (por defecto 1234):');
+      if (p === PIN_ACCESO) {
+        sessionStorage.setItem('braruu_auth', '1');
+        cambiarVista('bot');
+        cargarCSVAutomatico();
+      } else if (p !== null) {
+        alert('PIN incorrecto.');
+      }
+    }
+
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, '').trim();
+      if (!clean) return [];
+      const lines = clean.split(/\r?\n/);
+      const delim = lines[0].includes(';') ? ';' : ',';
+
+      function splitLine(line) {
+        const res = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (ch === delim && !inQ) {
+            res.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        res.push(cur.trim());
+        return res;
+      }
+
+      const headers = splitLine(lines[0]);
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const vals = splitLine(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = vals[idx] || '');
+        if (obj.Negocio) rows.push(obj);
+      }
+      return rows;
+    }
+
+    async function cargarCSVAutomatico() {
+      const status = document.getElementById('statusMsg');
+      status.textContent = 'Buscando clientes_sin_web.csv...';
+      try {
+        const res = await fetch('clientes_sin_web.csv?t=' + Date.now());
+        if (!res.ok) throw new Error('No encontrado');
+        cargarDatos(parseCSV(await res.text()));
+      } catch {
+        status.innerHTML = '⚠️ En local pulsa <strong>"📂 Subir CSV"</strong> arriba. En GitHub Pages carga automáticamente.';
+      }
+    }
+
+    document.getElementById('csvManual').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => cargarDatos(parseCSV(ev.target.result));
+      reader.readAsText(file, 'utf-8');
+    });
+
+    function cargarDatos(rows) {
+      leads = rows;
+      const select = document.getElementById('sectorFilter');
+      const busquedas = [...new Set(leads.map(l => l.Busqueda).filter(Boolean))].sort();
+      select.innerHTML = '<option value="all">Todas las búsquedas (' + busquedas.length + ')</option>' +
+        busquedas.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+      document.getElementById('statusMsg').textContent = `✅ ${leads.length} negocios cargados y organizados.`;
       render();
     }
 
-    function construirTexto(lead) {
-      const link = document.getElementById("linkDemo").value.trim() || AUTO_PORTFOLIO_URL;
-      const tpl = document.getElementById("tplMensaje").value || DEFAULT_MSG;
-      return tpl
-        .replace(/\{\{negocio\}\}/g, lead.negocio)
-        .replace(/\{\{ciudad\}\}/g, lead.ciudad)
-        .replace(/\{\{link\}\}/g, link);
+    function setFiltro(f, btn) {
+      filtro = f;
+      document.querySelectorAll('.f-btn').forEach(b => b.className = 'f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl');
+      btn.className = 'f-btn bg-emerald-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl';
+      render();
     }
 
-    function clickWhatsApp(idx) {
-      const l = window._listaFiltrada[idx];
+    function toggleContactado(tel) {
+      if (contactados[tel]) delete contactados[tel];
+      else contactados[tel] = true;
+      localStorage.setItem('braruu_contactados', JSON.stringify(contactados));
+      render();
+    }
+
+    function enviarWhatsAppLead(idx) {
+      const l = window._filtrados[idx];
       if (!l) return;
-      const texto = construirTexto(l);
-      contactados[l.id] = new Date().toLocaleDateString("es-ES");
-      localStorage.setItem("braruu_crm_done", JSON.stringify(contactados));
-      render();
-      window.open(`https://wa.me/${l.telefono}?text=${encodeURIComponent(texto)}`, "_blank");
-    }
+      const link = document.getElementById('demoLinkInput').value.trim() || DEFAULT_PORT_URL;
+      const tpl = document.getElementById('plantillaMsg').value || DEFAULT_BOT_MSG;
+      const texto = tpl.replace(/\{negocio\}/g, l.Negocio).replace(/\{link\}/g, link);
 
-    function clickCorreo(idx) {
-      const l = window._listaFiltrada[idx];
-      if (!l) return;
-      const texto = construirTexto(l) + "\n\nUn saludo,\nSamuel (braruu)";
-      const asunto = `Propuesta web para ${l.negocio} (${l.ciudad})`;
-      contactados[l.id] = new Date().toLocaleDateString("es-ES");
-      localStorage.setItem("braruu_crm_done", JSON.stringify(contactados));
+      contactados[l.Telefono] = true;
+      localStorage.setItem('braruu_contactados', JSON.stringify(contactados));
       render();
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto)}`, "_blank");
+
+      window.open(`https://wa.me/${l.Telefono}?text=${encodeURIComponent(texto)}`, '_blank');
     }
 
     function esc(s) {
-      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
     function render() {
-      const q = document.getElementById("buscador").value.toLowerCase().trim();
-      const cSel = document.getElementById("filtroCiudad").value;
-      const sSel = document.getElementById("filtroSector").value;
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sec = document.getElementById('sectorFilter').value;
 
-      const doneCount = LEADS.filter(l => contactados[l.id]).length;
-      document.getElementById("cntTotal").textContent = LEADS.length;
-      document.getElementById("cntWa").textContent = LEADS.filter(l => l.esWa).length;
-      document.getElementById("cntDone").textContent = doneCount;
-      document.getElementById("cntPend").textContent = LEADS.length - doneCount;
+      const total = leads.length;
+      const totalWa = leads.filter(l => (l.Tipo || '').toLowerCase().includes('whatsapp')).length;
+      const totalDone = leads.filter(l => contactados[l.Telefono]).length;
+      document.getElementById('cntTotal').textContent = total;
+      document.getElementById('cntWa').textContent = totalWa;
+      document.getElementById('cntDone').textContent = totalDone;
+      document.getElementById('cntPend').textContent = total - totalDone;
 
-      const filtrados = LEADS.filter(l => {
-        const hecho = !!contactados[l.id];
-        if (tabActual === "pendientes" && hecho) return false;
-        if (tabActual === "contactados" && !hecho) return false;
-        if (tabActual === "wa" && !l.esWa) return false;
-        if (tabActual === "fijo" && l.esWa) return false;
-        if (cSel !== "all" && l.ciudad !== cSel) return false;
-        if (sSel !== "all" && l.sector !== sSel) return false;
-        if (q && !(l.negocio + " " + l.ciudad + " " + l.sector + " " + l.telefono).toLowerCase().includes(q)) return false;
+      const filtrados = leads.filter(l => {
+        const esWa = (l.Tipo || '').toLowerCase().includes('whatsapp');
+        const hecho = !!contactados[l.Telefono];
+        if (filtro === 'pendientes' && hecho) return false;
+        if (filtro === 'contactados' && !hecho) return false;
+        if (filtro === 'wa' && !esWa) return false;
+        if (filtro === 'fijo' && esWa) return false;
+        if (sec !== 'all' && l.Busqueda !== sec) return false;
+        if (q && !(l.Negocio + ' ' + l.Busqueda + ' ' + l.Telefono).toLowerCase().includes(q)) return false;
         return true;
       });
 
-      window._listaFiltrada = filtrados;
-      const grid = document.getElementById("gridClientes");
+      window._filtrados = filtrados;
+      const grid = document.getElementById('leadsGrid');
       if (!filtrados.length) {
-        grid.innerHTML = '<div class="col-span-full text-center py-14 text-slate-500 text-sm">No hay negocios con estos filtros.</div>';
+        grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-500 text-sm">No hay negocios en este filtro.</div>';
         return;
       }
 
       grid.innerHTML = filtrados.map((l, idx) => {
-        const hecho = !!contactados[l.id];
+        const esWa = (l.Tipo || '').toLowerCase().includes('whatsapp');
+        const hecho = !!contactados[l.Telefono];
+
         return `
-          <div class="bg-slate-900 border ${hecho ? 'border-sky-500/40 opacity-75' : 'border-slate-800 hover:border-slate-700'} rounded-2xl p-4 flex flex-col justify-between gap-4 shadow-lg transition">
+          <div class="bg-slate-900 border ${hecho ? 'border-sky-500/40 opacity-75' : 'border-slate-800'} rounded-2xl p-4 flex flex-col justify-between gap-4 shadow-lg">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${l.esWa ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'}">
-                  ${l.esWa ? '💬 WhatsApp' : '📞 Fijo'}
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${esWa ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'}">
+                  ${esWa ? '💬 WhatsApp' : '📞 Fijo'}
                 </span>
-                <div class="flex items-center gap-2">
-                  ${l.valoracion ? `<span class="text-xs font-bold text-amber-400">★ ${esc(l.valoracion)}</span>` : ''}
-                  <span class="text-[10px] bg-slate-800 text-sky-300 font-bold px-2 py-0.5 rounded">${esc(l.ciudad)}</span>
-                </div>
+                ${l.Valoracion ? `<span class="text-xs font-bold text-amber-400">★ ${esc(l.Valoracion)}</span>` : ''}
               </div>
-              <h2 class="font-bold text-base text-white leading-snug">${esc(l.negocio)}</h2>
-              <p class="text-xs text-slate-400 mt-1">${esc(l.sector)}</p>
-              <p class="font-mono text-xs text-sky-400 mt-2">+${esc(l.telefono)}</p>
+              <h3 class="font-bold text-base text-white leading-snug">${esc(l.Negocio)}</h3>
+              <p class="text-[11px] text-slate-400 mt-1">${esc(l.Busqueda)}</p>
+              <p class="font-mono-tech text-xs text-sky-400 mt-2">+${esc(l.Telefono)}</p>
             </div>
 
-            <div class="space-y-2 pt-3 border-t border-slate-800">
+            <div class="space-y-2 pt-2 border-t border-slate-800">
+              ${esWa
+                ? `<button onclick="enviarWhatsAppLead(${idx})" class="w-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs py-3 rounded-xl transition active:scale-95">
+                    💬 Enviar WhatsApp (1-Clic)
+                   </button>`
+                : `<a href="tel:+${esc(l.Telefono)}" onclick="toggleContactado('${esc(l.Telefono)}')" class="block text-center w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-3 rounded-xl transition">
+                    📞 Llamar Fijo
+                   </a>`
+              }
               <div class="grid grid-cols-2 gap-2">
-                ${l.esWa
-                  ? `<button onclick="clickWhatsApp(${idx})" class="bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs py-2.5 px-2 rounded-xl transition active:scale-95">
-                      💬 WhatsApp
-                     </button>`
-                  : `<a href="tel:+${esc(l.telefono)}" onclick="marcarDone('${l.id}')" class="text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-2.5 px-2 rounded-xl transition">
-                      📞 Llamar
-                     </a>`
-                }
-                <button onclick="clickCorreo(${idx})" class="bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-bold text-xs py-2.5 px-2 rounded-xl transition active:scale-95">
-                  ✉️ Correo
-                </button>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2">
-                <a href="${esc(l.maps)}" target="_blank" class="text-center bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2 rounded-xl transition">
+                <a href="${esc(l.Maps_URL)}" target="_blank" class="text-center bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2 rounded-xl transition">
                   📍 Maps
                 </a>
-                <button onclick="marcarDone('${l.id}')" class="${hecho ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-300'} font-semibold text-xs py-2 rounded-xl transition">
-                  ${hecho ? '✓ Contactado' : 'Marcar hecho'}
+                <button onclick="toggleContactado('${esc(l.Telefono)}')" class="${hecho ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-300'} font-semibold text-xs py-2 rounded-xl transition">
+                  ${hecho ? '✓ Hecho' : 'Marcar hecho'}
                 </button>
               </div>
             </div>
           </div>`;
-      }).join("");
+      }).join('');
     }
-
-    function exportarProgresoCSV() {
-      let csv = "\uFEFFEstado;Ciudad;Sector;Negocio;Valoracion;Telefono;Tipo;Maps_URL\n";
-      LEADS.forEach(l => {
-        const st = contactados[l.id] ? "Contactado (" + contactados[l.id] + ")" : "Pendiente";
-        csv += [st, l.ciudad, l.sector, l.negocio, l.valoracion, l.telefono, l.esWa ? "WhatsApp" : "Fijo", l.maps]
-          .map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(";") + "\n";
-      });
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "clientes_progreso_braruu.csv";
-      a.click();
-    }
-
-    render();
   </script>
 </body>
 </html>
